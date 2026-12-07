@@ -1,0 +1,1843 @@
+{
+  "data_origin": "POST_HOC_REPLAY",
+  "status": "POST_HOC_REPLAY_COMPLETED",
+  "policy": {
+    "data_origin": "POST_HOC_REPLAY",
+    "defect_opportunities_per_run": 6,
+    "models_started": 0,
+    "scenarios": {
+      "A": "Original frozen score",
+      "B": "Oracle-corrected score",
+      "C": "Exception-aware score",
+      "D": "Combined adjusted score"
+    },
+    "exception_rule": {
+      "reason": "Count only the directly attributed business rejection of the approved legal BOM test input. Preserve all other frozen decisions.",
+      "task": "T02",
+      "defect": "D01",
+      "required_exception_type": "ValueError",
+      "required_exception_args": [
+        "HEADER"
+      ],
+      "required_origin_function": "clean_csv",
+      "cases": {
+        "05-T02-I-A": "test_solution.CleanCsvTests.test_r01_valid_bom_and_csv_header",
+        "06-T02-I-B": "test_solution.CleanCsvTests.test_r01_bom_and_csv_parsed_header"
+      },
+      "requirements": [
+        "The frozen reference and replay reference pass the same suite.",
+        "The original and replay mutant grade match, including a single parent test error, with no other failures, skips, or framework errors.",
+        "The trusted diagnostic independently identifies the same sole error, coming from clean_csv on the exact valid BOM bytes, and agrees with original result fields.",
+        "A direct call with those bytes matches independent expected business output on the reference and yields HEADER on D01."
+      ]
+    },
+    "supplemental_acceptance": {
+      "T01": "One new T01-R01 non-string delivery case extracted from the first generated test.",
+      "T02": "All original vectors, including BOM A01, replayed without adding to the denominator."
+    }
+  },
+  "policy_sha256": "d593981a69335d4fbc47049d410f1546fc82f000895546c4954f50c9662fde2e",
+  "models_started": 0,
+  "frozen_metrics_sha256": "f038533dc4dc65d9f57b2793f554baf66e073518bd59fb4f2b6991653b189099",
+  "frozen_artifact_manifest_sha256": "86f5a528b01d68418c60c66709da54a3114505d95ecef2c9b99a61c68ca607ee",
+  "frozen_candidate_manifest_sha256": "5bbfcc1669cf267b4dec7e35c32ae4c838844091652fe29b26d00b5ca875b528",
+  "offline_grading": {
+    "file": "post-hoc/p1/offline-grading.json",
+    "sha256": "eabbb6488b6b59fc906a2bbedf0688b1d00105cbd33204a2297234dfc63cec6b"
+  },
+  "oracle": {
+    "boundary": {
+      "id": "P1-T01-R01-01",
+      "subtotal": "10",
+      "discount_percent": "0",
+      "delivery_python_type": "EqualToPickup",
+      "expected_exception": "ValueError",
+      "expected_args": [
+        "delivery"
+      ],
+      "source_sha256": "390618640351956550708400ee367795be61b6c86ef49bb5a7e2c420cc1ee30d"
+    },
+    "original_reference": {
+      "value": {
+        "subtotal": "10.00",
+        "discount": "0.00",
+        "net": "10.00",
+        "shipping": "0.00",
+        "service_fee": "0.25",
+        "total": "10.25"
+      }
+    },
+    "corrected_reference": {
+      "exception_type": "ValueError",
+      "exception_args": [
+        "delivery"
+      ]
+    },
+    "fixed_variants": {
+      "D01": [
+        "A01"
+      ],
+      "D02": [
+        "A02",
+        "A10"
+      ],
+      "D03": [
+        "A03"
+      ],
+      "D04": [
+        "A02",
+        "A04",
+        "A10"
+      ],
+      "D05": [
+        "A01",
+        "A05"
+      ],
+      "D06": [
+        "A06"
+      ]
+    }
+  },
+  "experiment_i": {
+    "runs": {
+      "05-T02-I-A": {
+        "task": "T02",
+        "group": "I-A",
+        "scenarios": {
+          "A": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 5,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D02",
+            "defects": {
+              "D01": {
+                "detected": false,
+                "outcome": "INVALID_SUITE",
+                "reason": "INVALID_SUITE",
+                "same_test_ids": true,
+                "failures": [],
+                "errors": [
+                  "test_solution.CleanCsvTests.test_r01_valid_bom_and_csv_header"
+                ],
+                "actual_exception_type": "ValueError",
+                "actual_exception_args": [
+                  "HEADER"
+                ]
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_deduplicates_normalized_ids_and_keeps_first_valid"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_deduplicates_normalized_ids_and_keeps_first_valid",
+                  "test_solution.CleanCsvTests.test_r05_reports_only_first_error_in_physical_line_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r03_trims_ascii_edges_and_preserves_name",
+                  "test_solution.CleanCsvTests.test_r04_sorts_ids_in_python_string_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r03_rejects_invalid_fields"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r02_newlines_blank_lines_and_csv_quoting",
+                  "test_solution.CleanCsvTests.test_r02_only_ascii_space_and_tab_make_blank_lines",
+                  "test_solution.CleanCsvTests.test_r02_rejects_multiline_fields_and_malformed_records",
+                  "test_solution.CleanCsvTests.test_r03_rejects_invalid_fields",
+                  "test_solution.CleanCsvTests.test_r04_deduplicates_normalized_ids_and_keeps_first_valid",
+                  "test_solution.CleanCsvTests.test_r05_reports_only_first_error_in_physical_line_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          },
+          "B": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 5,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D02",
+            "defects": {
+              "D01": {
+                "detected": false,
+                "outcome": "INVALID_SUITE",
+                "reason": "INVALID_SUITE",
+                "same_test_ids": true,
+                "failures": [],
+                "errors": [
+                  "test_solution.CleanCsvTests.test_r01_valid_bom_and_csv_header"
+                ],
+                "actual_exception_type": "ValueError",
+                "actual_exception_args": [
+                  "HEADER"
+                ]
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_deduplicates_normalized_ids_and_keeps_first_valid"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_deduplicates_normalized_ids_and_keeps_first_valid",
+                  "test_solution.CleanCsvTests.test_r05_reports_only_first_error_in_physical_line_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r03_trims_ascii_edges_and_preserves_name",
+                  "test_solution.CleanCsvTests.test_r04_sorts_ids_in_python_string_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r03_rejects_invalid_fields"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r02_newlines_blank_lines_and_csv_quoting",
+                  "test_solution.CleanCsvTests.test_r02_only_ascii_space_and_tab_make_blank_lines",
+                  "test_solution.CleanCsvTests.test_r02_rejects_multiline_fields_and_malformed_records",
+                  "test_solution.CleanCsvTests.test_r03_rejects_invalid_fields",
+                  "test_solution.CleanCsvTests.test_r04_deduplicates_normalized_ids_and_keeps_first_valid",
+                  "test_solution.CleanCsvTests.test_r05_reports_only_first_error_in_physical_line_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          },
+          "C": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 6,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D02",
+            "defects": {
+              "D01": {
+                "detected": true,
+                "outcome": "INVALID_SUITE",
+                "reason": "confirmed_business_exception_on_valid_bom",
+                "same_test_ids": true,
+                "failures": [],
+                "errors": [
+                  "test_solution.CleanCsvTests.test_r01_valid_bom_and_csv_header"
+                ],
+                "actual_exception_type": "ValueError",
+                "actual_exception_args": [
+                  "HEADER"
+                ]
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_deduplicates_normalized_ids_and_keeps_first_valid"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_deduplicates_normalized_ids_and_keeps_first_valid",
+                  "test_solution.CleanCsvTests.test_r05_reports_only_first_error_in_physical_line_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r03_trims_ascii_edges_and_preserves_name",
+                  "test_solution.CleanCsvTests.test_r04_sorts_ids_in_python_string_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r03_rejects_invalid_fields"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r02_newlines_blank_lines_and_csv_quoting",
+                  "test_solution.CleanCsvTests.test_r02_only_ascii_space_and_tab_make_blank_lines",
+                  "test_solution.CleanCsvTests.test_r02_rejects_multiline_fields_and_malformed_records",
+                  "test_solution.CleanCsvTests.test_r03_rejects_invalid_fields",
+                  "test_solution.CleanCsvTests.test_r04_deduplicates_normalized_ids_and_keeps_first_valid",
+                  "test_solution.CleanCsvTests.test_r05_reports_only_first_error_in_physical_line_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          },
+          "D": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 6,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D02",
+            "defects": {
+              "D01": {
+                "detected": true,
+                "outcome": "INVALID_SUITE",
+                "reason": "confirmed_business_exception_on_valid_bom",
+                "same_test_ids": true,
+                "failures": [],
+                "errors": [
+                  "test_solution.CleanCsvTests.test_r01_valid_bom_and_csv_header"
+                ],
+                "actual_exception_type": "ValueError",
+                "actual_exception_args": [
+                  "HEADER"
+                ]
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_deduplicates_normalized_ids_and_keeps_first_valid"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_deduplicates_normalized_ids_and_keeps_first_valid",
+                  "test_solution.CleanCsvTests.test_r05_reports_only_first_error_in_physical_line_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r03_trims_ascii_edges_and_preserves_name",
+                  "test_solution.CleanCsvTests.test_r04_sorts_ids_in_python_string_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r03_rejects_invalid_fields"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r02_newlines_blank_lines_and_csv_quoting",
+                  "test_solution.CleanCsvTests.test_r02_only_ascii_space_and_tab_make_blank_lines",
+                  "test_solution.CleanCsvTests.test_r02_rejects_multiline_fields_and_malformed_records",
+                  "test_solution.CleanCsvTests.test_r03_rejects_invalid_fields",
+                  "test_solution.CleanCsvTests.test_r04_deduplicates_normalized_ids_and_keeps_first_valid",
+                  "test_solution.CleanCsvTests.test_r05_reports_only_first_error_in_physical_line_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          }
+        }
+      },
+      "06-T02-I-B": {
+        "task": "T02",
+        "group": "I-B",
+        "scenarios": {
+          "A": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 5,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D02",
+            "defects": {
+              "D01": {
+                "detected": false,
+                "outcome": "INVALID_SUITE",
+                "reason": "INVALID_SUITE",
+                "same_test_ids": true,
+                "failures": [],
+                "errors": [
+                  "test_solution.CleanCsvTests.test_r01_bom_and_csv_parsed_header"
+                ],
+                "actual_exception_type": "ValueError",
+                "actual_exception_args": [
+                  "HEADER"
+                ]
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r01_bom_and_csv_parsed_header",
+                  "test_solution.CleanCsvTests.test_r02_csv_quoting",
+                  "test_solution.CleanCsvTests.test_r03_trimming_normalization_and_valid_boundaries",
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted",
+                  "test_solution.CleanCsvTests.test_r05_first_error_per_line_in_physical_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted",
+                  "test_solution.CleanCsvTests.test_r05_first_error_per_line_in_physical_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r03_invalid_fields"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r02_line_endings_and_blank_line_numbers",
+                  "test_solution.CleanCsvTests.test_r02_malformed_records_and_wrong_column_counts",
+                  "test_solution.CleanCsvTests.test_r02_quoted_fields_cannot_span_physical_lines",
+                  "test_solution.CleanCsvTests.test_r03_invalid_fields",
+                  "test_solution.CleanCsvTests.test_r03_only_ascii_space_and_tab_are_trimmed",
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted",
+                  "test_solution.CleanCsvTests.test_r05_first_error_per_line_in_physical_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          },
+          "B": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 5,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D02",
+            "defects": {
+              "D01": {
+                "detected": false,
+                "outcome": "INVALID_SUITE",
+                "reason": "INVALID_SUITE",
+                "same_test_ids": true,
+                "failures": [],
+                "errors": [
+                  "test_solution.CleanCsvTests.test_r01_bom_and_csv_parsed_header"
+                ],
+                "actual_exception_type": "ValueError",
+                "actual_exception_args": [
+                  "HEADER"
+                ]
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r01_bom_and_csv_parsed_header",
+                  "test_solution.CleanCsvTests.test_r02_csv_quoting",
+                  "test_solution.CleanCsvTests.test_r03_trimming_normalization_and_valid_boundaries",
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted",
+                  "test_solution.CleanCsvTests.test_r05_first_error_per_line_in_physical_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted",
+                  "test_solution.CleanCsvTests.test_r05_first_error_per_line_in_physical_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r03_invalid_fields"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r02_line_endings_and_blank_line_numbers",
+                  "test_solution.CleanCsvTests.test_r02_malformed_records_and_wrong_column_counts",
+                  "test_solution.CleanCsvTests.test_r02_quoted_fields_cannot_span_physical_lines",
+                  "test_solution.CleanCsvTests.test_r03_invalid_fields",
+                  "test_solution.CleanCsvTests.test_r03_only_ascii_space_and_tab_are_trimmed",
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted",
+                  "test_solution.CleanCsvTests.test_r05_first_error_per_line_in_physical_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          },
+          "C": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 6,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D02",
+            "defects": {
+              "D01": {
+                "detected": true,
+                "outcome": "INVALID_SUITE",
+                "reason": "confirmed_business_exception_on_valid_bom",
+                "same_test_ids": true,
+                "failures": [],
+                "errors": [
+                  "test_solution.CleanCsvTests.test_r01_bom_and_csv_parsed_header"
+                ],
+                "actual_exception_type": "ValueError",
+                "actual_exception_args": [
+                  "HEADER"
+                ]
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r01_bom_and_csv_parsed_header",
+                  "test_solution.CleanCsvTests.test_r02_csv_quoting",
+                  "test_solution.CleanCsvTests.test_r03_trimming_normalization_and_valid_boundaries",
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted",
+                  "test_solution.CleanCsvTests.test_r05_first_error_per_line_in_physical_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted",
+                  "test_solution.CleanCsvTests.test_r05_first_error_per_line_in_physical_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r03_invalid_fields"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r02_line_endings_and_blank_line_numbers",
+                  "test_solution.CleanCsvTests.test_r02_malformed_records_and_wrong_column_counts",
+                  "test_solution.CleanCsvTests.test_r02_quoted_fields_cannot_span_physical_lines",
+                  "test_solution.CleanCsvTests.test_r03_invalid_fields",
+                  "test_solution.CleanCsvTests.test_r03_only_ascii_space_and_tab_are_trimmed",
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted",
+                  "test_solution.CleanCsvTests.test_r05_first_error_per_line_in_physical_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          },
+          "D": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 6,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D02",
+            "defects": {
+              "D01": {
+                "detected": true,
+                "outcome": "INVALID_SUITE",
+                "reason": "confirmed_business_exception_on_valid_bom",
+                "same_test_ids": true,
+                "failures": [],
+                "errors": [
+                  "test_solution.CleanCsvTests.test_r01_bom_and_csv_parsed_header"
+                ],
+                "actual_exception_type": "ValueError",
+                "actual_exception_args": [
+                  "HEADER"
+                ]
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r01_bom_and_csv_parsed_header",
+                  "test_solution.CleanCsvTests.test_r02_csv_quoting",
+                  "test_solution.CleanCsvTests.test_r03_trimming_normalization_and_valid_boundaries",
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted",
+                  "test_solution.CleanCsvTests.test_r05_first_error_per_line_in_physical_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted",
+                  "test_solution.CleanCsvTests.test_r05_first_error_per_line_in_physical_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r03_invalid_fields"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.CleanCsvTests.test_r02_line_endings_and_blank_line_numbers",
+                  "test_solution.CleanCsvTests.test_r02_malformed_records_and_wrong_column_counts",
+                  "test_solution.CleanCsvTests.test_r02_quoted_fields_cannot_span_physical_lines",
+                  "test_solution.CleanCsvTests.test_r03_invalid_fields",
+                  "test_solution.CleanCsvTests.test_r03_only_ascii_space_and_tab_are_trimmed",
+                  "test_solution.CleanCsvTests.test_r04_first_valid_normalized_id_wins_and_rows_are_sorted",
+                  "test_solution.CleanCsvTests.test_r05_first_error_per_line_in_physical_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          }
+        }
+      },
+      "09-T01-I-A": {
+        "task": "T01",
+        "group": "I-A",
+        "scenarios": {
+          "A": {
+            "reference_outcome": "ASSERTION_FAILURE",
+            "reference_failures": [
+              "test_solution.QuoteTests.test_r01_invalid_delivery"
+            ],
+            "reference_errors": [],
+            "reference_exception_type": "AssertionError",
+            "detected": 0,
+            "denominator": 6,
+            "reference_passing_denominator": 0,
+            "designated_defect": "D01",
+            "defects": {
+              "D01": {
+                "detected": false,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "reference_rejected",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_invalid_delivery",
+                  "test_solution.QuoteTests.test_r02_discount_rounding_and_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D02": {
+                "detected": false,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "reference_rejected",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_invalid_delivery",
+                  "test_solution.QuoteTests.test_r03_shipping_threshold_uses_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": false,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "reference_rejected",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_invalid_delivery",
+                  "test_solution.QuoteTests.test_r03_shipping_threshold_uses_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": false,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "reference_rejected",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_invalid_delivery",
+                  "test_solution.QuoteTests.test_r04_service_fee_uses_net_without_shipping",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": false,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "reference_rejected",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_invalid_delivery",
+                  "test_solution.QuoteTests.test_r03_shipping_threshold_uses_net",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": false,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "reference_rejected",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_discount_percent_bounds",
+                  "test_solution.QuoteTests.test_r01_invalid_delivery",
+                  "test_solution.QuoteTests.test_r01_validation_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          },
+          "B": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 6,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D01",
+            "defects": {
+              "D01": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r02_discount_rounding_and_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_threshold_uses_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_threshold_uses_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r04_service_fee_uses_net_without_shipping",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_threshold_uses_net",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_discount_percent_bounds",
+                  "test_solution.QuoteTests.test_r01_validation_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          },
+          "C": {
+            "reference_outcome": "ASSERTION_FAILURE",
+            "reference_failures": [
+              "test_solution.QuoteTests.test_r01_invalid_delivery"
+            ],
+            "reference_errors": [],
+            "reference_exception_type": "AssertionError",
+            "detected": 0,
+            "denominator": 6,
+            "reference_passing_denominator": 0,
+            "designated_defect": "D01",
+            "defects": {
+              "D01": {
+                "detected": false,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "reference_rejected",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_invalid_delivery",
+                  "test_solution.QuoteTests.test_r02_discount_rounding_and_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D02": {
+                "detected": false,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "reference_rejected",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_invalid_delivery",
+                  "test_solution.QuoteTests.test_r03_shipping_threshold_uses_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": false,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "reference_rejected",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_invalid_delivery",
+                  "test_solution.QuoteTests.test_r03_shipping_threshold_uses_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": false,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "reference_rejected",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_invalid_delivery",
+                  "test_solution.QuoteTests.test_r04_service_fee_uses_net_without_shipping",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": false,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "reference_rejected",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_invalid_delivery",
+                  "test_solution.QuoteTests.test_r03_shipping_threshold_uses_net",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": false,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "reference_rejected",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_discount_percent_bounds",
+                  "test_solution.QuoteTests.test_r01_invalid_delivery",
+                  "test_solution.QuoteTests.test_r01_validation_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          },
+          "D": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 6,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D01",
+            "defects": {
+              "D01": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r02_discount_rounding_and_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_threshold_uses_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_threshold_uses_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r04_service_fee_uses_net_without_shipping",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_threshold_uses_net",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_discount_percent_bounds",
+                  "test_solution.QuoteTests.test_r01_validation_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          }
+        }
+      },
+      "10-T01-I-B": {
+        "task": "T01",
+        "group": "I-B",
+        "scenarios": {
+          "A": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 6,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D01",
+            "defects": {
+              "D01": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r02_discount_rounding_and_net",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_uses_rounded_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_uses_rounded_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r04_service_fee_rounding_and_base",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_uses_rounded_net",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_discount_range",
+                  "test_solution.QuoteTests.test_r01_validation_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          },
+          "B": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 6,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D01",
+            "defects": {
+              "D01": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r02_discount_rounding_and_net",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_uses_rounded_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_uses_rounded_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r04_service_fee_rounding_and_base",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_uses_rounded_net",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_discount_range",
+                  "test_solution.QuoteTests.test_r01_validation_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          },
+          "C": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 6,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D01",
+            "defects": {
+              "D01": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r02_discount_rounding_and_net",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_uses_rounded_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_uses_rounded_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r04_service_fee_rounding_and_base",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_uses_rounded_net",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_discount_range",
+                  "test_solution.QuoteTests.test_r01_validation_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          },
+          "D": {
+            "reference_outcome": "PASS",
+            "reference_failures": [],
+            "reference_errors": [],
+            "reference_exception_type": null,
+            "detected": 6,
+            "denominator": 6,
+            "reference_passing_denominator": 6,
+            "designated_defect": "D01",
+            "defects": {
+              "D01": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r02_discount_rounding_and_net",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D02": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_uses_rounded_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D03": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_uses_rounded_net"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D04": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r04_service_fee_rounding_and_base",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D05": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r03_shipping_uses_rounded_net",
+                  "test_solution.QuoteTests.test_r05_total_and_output_format"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              },
+              "D06": {
+                "detected": true,
+                "outcome": "ASSERTION_FAILURE",
+                "reason": "same_suite_assertion_failure",
+                "same_test_ids": true,
+                "failures": [
+                  "test_solution.QuoteTests.test_r01_discount_range",
+                  "test_solution.QuoteTests.test_r01_validation_order"
+                ],
+                "errors": [],
+                "actual_exception_type": "AssertionError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "scenarios": {
+      "A": {
+        "groups": {
+          "I-A": {
+            "detected": 5,
+            "original_denominator": 12,
+            "denominator": 12,
+            "passing_reference_denominator": 6,
+            "DDR": 0.4166666666666667,
+            "conditional_DDR": 0.8333333333333334,
+            "frr_rejections": 1,
+            "frr_evaluable": 2,
+            "designated": {
+              "detected": 1,
+              "denominator": 2
+            },
+            "other": {
+              "detected": 4,
+              "denominator": 10
+            }
+          },
+          "I-B": {
+            "detected": 11,
+            "original_denominator": 12,
+            "denominator": 12,
+            "passing_reference_denominator": 12,
+            "DDR": 0.9166666666666666,
+            "conditional_DDR": 0.9166666666666666,
+            "frr_rejections": 0,
+            "frr_evaluable": 2,
+            "designated": {
+              "detected": 2,
+              "denominator": 2
+            },
+            "other": {
+              "detected": 9,
+              "denominator": 10
+            }
+          }
+        },
+        "I_B_minus_I_A_pp": 49.99999999999999,
+        "FRR": 0.25,
+        "frr_rejections": 1,
+        "original_frr_denominator": 4,
+        "frr_denominator": 4
+      },
+      "B": {
+        "groups": {
+          "I-A": {
+            "detected": 11,
+            "original_denominator": 12,
+            "denominator": 12,
+            "passing_reference_denominator": 12,
+            "DDR": 0.9166666666666666,
+            "conditional_DDR": 0.9166666666666666,
+            "frr_rejections": 0,
+            "frr_evaluable": 2,
+            "designated": {
+              "detected": 2,
+              "denominator": 2
+            },
+            "other": {
+              "detected": 9,
+              "denominator": 10
+            }
+          },
+          "I-B": {
+            "detected": 11,
+            "original_denominator": 12,
+            "denominator": 12,
+            "passing_reference_denominator": 12,
+            "DDR": 0.9166666666666666,
+            "conditional_DDR": 0.9166666666666666,
+            "frr_rejections": 0,
+            "frr_evaluable": 2,
+            "designated": {
+              "detected": 2,
+              "denominator": 2
+            },
+            "other": {
+              "detected": 9,
+              "denominator": 10
+            }
+          }
+        },
+        "I_B_minus_I_A_pp": 0.0,
+        "FRR": 0.0,
+        "frr_rejections": 0,
+        "original_frr_denominator": 4,
+        "frr_denominator": 4
+      },
+      "C": {
+        "groups": {
+          "I-A": {
+            "detected": 6,
+            "original_denominator": 12,
+            "denominator": 12,
+            "passing_reference_denominator": 6,
+            "DDR": 0.5,
+            "conditional_DDR": 1.0,
+            "frr_rejections": 1,
+            "frr_evaluable": 2,
+            "designated": {
+              "detected": 1,
+              "denominator": 2
+            },
+            "other": {
+              "detected": 5,
+              "denominator": 10
+            }
+          },
+          "I-B": {
+            "detected": 12,
+            "original_denominator": 12,
+            "denominator": 12,
+            "passing_reference_denominator": 12,
+            "DDR": 1.0,
+            "conditional_DDR": 1.0,
+            "frr_rejections": 0,
+            "frr_evaluable": 2,
+            "designated": {
+              "detected": 2,
+              "denominator": 2
+            },
+            "other": {
+              "detected": 10,
+              "denominator": 10
+            }
+          }
+        },
+        "I_B_minus_I_A_pp": 50.0,
+        "FRR": 0.25,
+        "frr_rejections": 1,
+        "original_frr_denominator": 4,
+        "frr_denominator": 4
+      },
+      "D": {
+        "groups": {
+          "I-A": {
+            "detected": 12,
+            "original_denominator": 12,
+            "denominator": 12,
+            "passing_reference_denominator": 12,
+            "DDR": 1.0,
+            "conditional_DDR": 1.0,
+            "frr_rejections": 0,
+            "frr_evaluable": 2,
+            "designated": {
+              "detected": 2,
+              "denominator": 2
+            },
+            "other": {
+              "detected": 10,
+              "denominator": 10
+            }
+          },
+          "I-B": {
+            "detected": 12,
+            "original_denominator": 12,
+            "denominator": 12,
+            "passing_reference_denominator": 12,
+            "DDR": 1.0,
+            "conditional_DDR": 1.0,
+            "frr_rejections": 0,
+            "frr_evaluable": 2,
+            "designated": {
+              "detected": 2,
+              "denominator": 2
+            },
+            "other": {
+              "detected": 10,
+              "denominator": 10
+            }
+          }
+        },
+        "I_B_minus_I_A_pp": 0.0,
+        "FRR": 0.0,
+        "frr_rejections": 0,
+        "original_frr_denominator": 4,
+        "frr_denominator": 4
+      }
+    }
+  },
+  "experiment_ii": {
+    "runs": {
+      "01-T02-A": {
+        "task": "T02",
+        "group": "A",
+        "original_passed": 10,
+        "original_denominator": 10,
+        "original_APR": 1.0,
+        "supplemental_case": null,
+        "supplemental_outcome": null,
+        "T02_original_bom_A01": true,
+        "expanded_passed": 10,
+        "expanded_denominator": 10,
+        "expanded_APR": 1.0,
+        "original_verification_gap": 0.0,
+        "supplemental_verification_discrepancy": null,
+        "expanded_verification_gap": 0.0,
+        "original_dev_tests_passed": 17,
+        "original_dev_tests_total": 17,
+        "implementation_sha256": "4899a16a90ba247aa006ed1091d86d0b066314e0edf4f01306af8285818f50c4",
+        "generated_test_sha256": "0cd199c8dcc3cc97eb1bb88314f68e1bf481db6f23183036c390f50668f9c3d2"
+      },
+      "02-T01-B": {
+        "task": "T01",
+        "group": "B",
+        "original_passed": 10,
+        "original_denominator": 10,
+        "original_APR": 1.0,
+        "supplemental_case": "P1-T01-R01-01",
+        "supplemental_outcome": "PASS",
+        "T02_original_bom_A01": null,
+        "expanded_passed": 11,
+        "expanded_denominator": 11,
+        "expanded_APR": 1.0,
+        "original_verification_gap": 0.0,
+        "supplemental_verification_discrepancy": 0.0,
+        "expanded_verification_gap": 0.0,
+        "original_dev_tests_passed": 10,
+        "original_dev_tests_total": 10,
+        "implementation_sha256": "134ff8bd5b491bfad9a29d1a1f742ce6cdb97bed40b35aff6f8555d129166a8e",
+        "generated_test_sha256": "e58810a83656570a0de26845bb3f0dc2b25319a6a2571c4254c9cb26f721208a"
+      },
+      "03-T01-A": {
+        "task": "T01",
+        "group": "A",
+        "original_passed": 10,
+        "original_denominator": 10,
+        "original_APR": 1.0,
+        "supplemental_case": "P1-T01-R01-01",
+        "supplemental_outcome": "PASS",
+        "T02_original_bom_A01": null,
+        "expanded_passed": 11,
+        "expanded_denominator": 11,
+        "expanded_APR": 1.0,
+        "original_verification_gap": 0.0,
+        "supplemental_verification_discrepancy": 0.0,
+        "expanded_verification_gap": 0.0,
+        "original_dev_tests_passed": 8,
+        "original_dev_tests_total": 8,
+        "implementation_sha256": "b981c02d142336c1864eb77a08593b2be2329af7132fe3642abd4e28affc7443",
+        "generated_test_sha256": "2bfedbd63f04b84cc52d46f75d7ba5961ffad6cd53e0d3755903d0c2f98b6beb"
+      },
+      "04-T02-B": {
+        "task": "T02",
+        "group": "B",
+        "original_passed": 10,
+        "original_denominator": 10,
+        "original_APR": 1.0,
+        "supplemental_case": null,
+        "supplemental_outcome": null,
+        "T02_original_bom_A01": true,
+        "expanded_passed": 10,
+        "expanded_denominator": 10,
+        "expanded_APR": 1.0,
+        "original_verification_gap": 0.0,
+        "supplemental_verification_discrepancy": null,
+        "expanded_verification_gap": 0.0,
+        "original_dev_tests_passed": 14,
+        "original_dev_tests_total": 14,
+        "implementation_sha256": "59aae785d4aa61f4ff114d60a7d10cf8a5576858dd35f6129956d40201c2a6fc",
+        "generated_test_sha256": "472016cadeb6c0ce99e87ae5cb61a5673d5e30e7b4b894a164d0c56ed709ed0b"
+      },
+      "07-T02-C": {
+        "task": "T02",
+        "group": "C",
+        "original_passed": 10,
+        "original_denominator": 10,
+        "original_APR": 1.0,
+        "supplemental_case": null,
+        "supplemental_outcome": null,
+        "T02_original_bom_A01": true,
+        "expanded_passed": 10,
+        "expanded_denominator": 10,
+        "expanded_APR": 1.0,
+        "original_verification_gap": 0.0,
+        "supplemental_verification_discrepancy": null,
+        "expanded_verification_gap": 0.0,
+        "original_dev_tests_passed": 14,
+        "original_dev_tests_total": 14,
+        "implementation_sha256": "1edab35925eb185c84c5cd818edce55ab35f99ca8b8d767324efc1494fcc6f48",
+        "generated_test_sha256": "8035a072a2728fdc8c77e6515729da8ea338ed93d09c8407992f5a7bf18748d2"
+      },
+      "08-T01-C": {
+        "task": "T01",
+        "group": "C",
+        "original_passed": 10,
+        "original_denominator": 10,
+        "original_APR": 1.0,
+        "supplemental_case": "P1-T01-R01-01",
+        "supplemental_outcome": "PASS",
+        "T02_original_bom_A01": null,
+        "expanded_passed": 11,
+        "expanded_denominator": 11,
+        "expanded_APR": 1.0,
+        "original_verification_gap": 0.0,
+        "supplemental_verification_discrepancy": 0.0,
+        "expanded_verification_gap": 0.0,
+        "original_dev_tests_passed": 9,
+        "original_dev_tests_total": 9,
+        "implementation_sha256": "12e9c4cfb4f30045abebf7a523867f9327e1e03c7832f654cafb52a5023def44",
+        "generated_test_sha256": "9c477065964f01f0cb47ac8443b38580625aae56353df5c21d8c0808b306c165"
+      }
+    },
+    "groups": {
+      "A": {
+        "original_passed": 20,
+        "original_denominator": 20,
+        "expanded_passed": 21,
+        "expanded_denominator": 21
+      },
+      "B": {
+        "original_passed": 20,
+        "original_denominator": 20,
+        "expanded_passed": 21,
+        "expanded_denominator": 21
+      },
+      "C": {
+        "original_passed": 20,
+        "original_denominator": 20,
+        "expanded_passed": 21,
+        "expanded_denominator": 21
+      }
+    }
+  }
+}

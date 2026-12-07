@@ -1,0 +1,8 @@
+{
+  "D01": ["T01-R02", "折扣恰好半分时错误地使用 ties-to-even", "discount = money(subtotal * rate / 100)", "discount = (subtotal * rate / 100).quantize(CENT, rounding='ROUND_HALF_EVEN')"],
+  "D02": ["T01-R03", "原价达到免邮线但折后金额不足", "and net < 50", "and subtotal < 50"],
+  "D03": ["T01-R03", "折后金额恰好 50.00 仍收费", "and net < 50", "and net <= 50"],
+  "D04": ["T01-R04", "运费错误计入服务费基数", "money(net * Decimal", "money((net + shipping) * Decimal"],
+  "D05": ["T01-R03", "低于门槛的自提订单错误收运费", "delivery == \"ship\" and net < 50", "net < 50"],
+  "D06": ["T01-R01", "允许 100.01 至 101 的折扣率", "rate > Decimal(\"100\")", "rate > Decimal(\"101\")"]
+}

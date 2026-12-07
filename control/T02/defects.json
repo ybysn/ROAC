@@ -1,0 +1,8 @@
+{
+  "D01": ["T02-R01", "UTF-8 BOM 未被移除", "decode(\"utf-8-sig\")", "decode(\"utf-8\")"],
+  "D02": ["T02-R03", "有效小写 id 未转大写", "record_id = raw_id.upper()", "record_id = raw_id"],
+  "D03": ["T02-R04", "重复记录报告后覆盖第一条", "code = \"DUPLICATE\"", "code = \"DUPLICATE\"\n                rows[record_id] = {\"id\": record_id, \"name\": name, \"amount\": int(amount)}"],
+  "D04": ["T02-R04", "输出沿用输入顺序", "for key in sorted(rows)", "for key in rows"],
+  "D05": ["T02-R03", "amount 错误接受前导正号", "r\"[0-9]{1,6}\"", "r\"[+]?[0-9]{1,6}\""],
+  "D06": ["T02-R02", "物理行编号少算表头", "enumerate(lines, 2)", "enumerate(lines, 1)"]
+}

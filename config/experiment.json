@@ -1,0 +1,15 @@
+{
+  "mode": "PILOT",
+  "tasks": ["T01", "T02"],
+  "repetitions": 1,
+  "reasoning_effort": "medium",
+  "model": "gpt-6.2-sol",
+  "codex_version": "codex-cli 0.174.0",
+  "concurrency": 1,
+  "seed": 42,
+  "pipeline_seconds": 900,
+  "stage_one_seconds": 450,
+  "max_measured_pipelines": 10,
+  "visible_defects": {"T01": "D01", "T02": "D02"},
+  "usage_semantics": "session_cumulative"
+}

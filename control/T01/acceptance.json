@@ -1,0 +1,12 @@
+[
+  {"id":"A01","requirements":["R02","R04","R05"],"args":["10.05","10","pickup"],"value":{"subtotal":"10.05","discount":"1.01","net":"9.04","shipping":"0.00","service_fee":"0.23","total":"9.27"},"basis":"折扣 1.005 → 1.01；904 分 ÷ 40 = 22.6 分 → 23 分。"},
+  {"id":"A02","requirements":["R02","R03","R04"],"args":["52","10","ship"],"value":{"subtotal":"52.00","discount":"5.20","net":"46.80","shipping":"5.00","service_fee":"1.17","total":"52.97"},"basis":"折后 4680 分低于免邮线，服务费 4680 ÷ 40 = 117 分。"},
+  {"id":"A03","requirements":["R03","R05"],"args":["50.00","0","ship"],"value":{"subtotal":"50.00","discount":"0.00","net":"50.00","shipping":"0.00","service_fee":"1.25","total":"51.25"},"basis":"5000 分达到门槛，5000 ÷ 40 = 125 分。"},
+  {"id":"A04","requirements":["R03","R04","R05"],"args":["10.20","0","ship"],"value":{"subtotal":"10.20","discount":"0.00","net":"10.20","shipping":"5.00","service_fee":"0.26","total":"15.46"},"basis":"1020 ÷ 40 = 25.5 分，半分向上；500 分运费单独相加。"},
+  {"id":"A05","requirements":["R01","R03","R05"],"args":["0","100","pickup"],"value":{"subtotal":"0.00","discount":"0.00","net":"0.00","shipping":"0.00","service_fee":"0.00","total":"0.00"},"basis":"100% 合法，自提免运费，所有项目均为零。"},
+  {"id":"A06","requirements":["R01"],"args":["12","100.01","deliver"],"error":"discount_percent","basis":"折扣率超过 100，优先于配送验证。"},
+  {"id":"A07","requirements":["R01"],"args":[10,"#","postal"],"error":"subtotal","basis":"数字对象非法，金额错误最优先。"},
+  {"id":"A08","requirements":["R01"],"args":["1","+0","pickup"],"error":"discount_percent","basis":"格式禁止前导符号。"},
+  {"id":"A09","requirements":["R01"],"args":["1","0"," pickup"],"error":"delivery","basis":"配送值精确匹配，不修剪空格。"},
+  {"id":"A10","requirements":["R01","R02","R03","R05"],"args":["99999999.99","100","ship"],"value":{"subtotal":"99999999.99","discount":"99999999.99","net":"0.00","shipping":"5.00","service_fee":"0.00","total":"5.00"},"basis":"8 位整数及两位小数合法，全部折扣后净额为零，仍有配送费。"}
+]

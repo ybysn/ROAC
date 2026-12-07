@@ -1,0 +1,72 @@
+[
+  {
+    "task_id": "T02",
+    "experiment_id": "II",
+    "group_id": "A",
+    "repetition": 1,
+    "run_id": "01-T02-A"
+  },
+  {
+    "task_id": "T01",
+    "experiment_id": "II",
+    "group_id": "B",
+    "repetition": 1,
+    "run_id": "02-T01-B"
+  },
+  {
+    "task_id": "T01",
+    "experiment_id": "II",
+    "group_id": "A",
+    "repetition": 1,
+    "run_id": "03-T01-A"
+  },
+  {
+    "task_id": "T02",
+    "experiment_id": "II",
+    "group_id": "B",
+    "repetition": 1,
+    "run_id": "04-T02-B"
+  },
+  {
+    "task_id": "T02",
+    "experiment_id": "I",
+    "group_id": "I-A",
+    "repetition": 1,
+    "run_id": "05-T02-I-A"
+  },
+  {
+    "task_id": "T02",
+    "experiment_id": "I",
+    "group_id": "I-B",
+    "repetition": 1,
+    "run_id": "06-T02-I-B"
+  },
+  {
+    "task_id": "T02",
+    "experiment_id": "II",
+    "group_id": "C",
+    "repetition": 1,
+    "run_id": "07-T02-C"
+  },
+  {
+    "task_id": "T01",
+    "experiment_id": "II",
+    "group_id": "C",
+    "repetition": 1,
+    "run_id": "08-T01-C"
+  },
+  {
+    "task_id": "T01",
+    "experiment_id": "I",
+    "group_id": "I-A",
+    "repetition": 1,
+    "run_id": "09-T01-I-A"
+  },
+  {
+    "task_id": "T01",
+    "experiment_id": "I",
+    "group_id": "I-B",
+    "repetition": 1,
+    "run_id": "10-T01-I-B"
+  }
+]

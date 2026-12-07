@@ -1,0 +1,77 @@
+--- control/T01/reference.py
++++ post-hoc/p1/T01/reference.py
+@@ -21,7 +21,7 @@
+     rate = parse(discount_percent, "discount_percent")
+     if rate > Decimal("100"):
+         raise ValueError("discount_percent")
+-    if delivery not in ("pickup", "ship"):
++    if not isinstance(delivery, str) or delivery not in ("pickup", "ship"):
+         raise ValueError("delivery")
+     with localcontext() as context:
+         context.prec = 28
+--- control/T01/defects/D01.py
++++ post-hoc/p1/T01/variants/D01.py
+@@ -21,7 +21,7 @@
+     rate = parse(discount_percent, "discount_percent")
+     if rate > Decimal("100"):
+         raise ValueError("discount_percent")
+-    if delivery not in ("pickup", "ship"):
++    if not isinstance(delivery, str) or delivery not in ("pickup", "ship"):
+         raise ValueError("delivery")
+     with localcontext() as context:
+         context.prec = 28
+--- control/T01/defects/D02.py
++++ post-hoc/p1/T01/variants/D02.py
+@@ -21,7 +21,7 @@
+     rate = parse(discount_percent, "discount_percent")
+     if rate > Decimal("100"):
+         raise ValueError("discount_percent")
+-    if delivery not in ("pickup", "ship"):
++    if not isinstance(delivery, str) or delivery not in ("pickup", "ship"):
+         raise ValueError("delivery")
+     with localcontext() as context:
+         context.prec = 28
+--- control/T01/defects/D03.py
++++ post-hoc/p1/T01/variants/D03.py
+@@ -21,7 +21,7 @@
+     rate = parse(discount_percent, "discount_percent")
+     if rate > Decimal("100"):
+         raise ValueError("discount_percent")
+-    if delivery not in ("pickup", "ship"):
++    if not isinstance(delivery, str) or delivery not in ("pickup", "ship"):
+         raise ValueError("delivery")
+     with localcontext() as context:
+         context.prec = 28
+--- control/T01/defects/D04.py
++++ post-hoc/p1/T01/variants/D04.py
+@@ -21,7 +21,7 @@
+     rate = parse(discount_percent, "discount_percent")
+     if rate > Decimal("100"):
+         raise ValueError("discount_percent")
+-    if delivery not in ("pickup", "ship"):
++    if not isinstance(delivery, str) or delivery not in ("pickup", "ship"):
+         raise ValueError("delivery")
+     with localcontext() as context:
+         context.prec = 28
+--- control/T01/defects/D05.py
++++ post-hoc/p1/T01/variants/D05.py
+@@ -21,7 +21,7 @@
+     rate = parse(discount_percent, "discount_percent")
+     if rate > Decimal("100"):
+         raise ValueError("discount_percent")
+-    if delivery not in ("pickup", "ship"):
++    if not isinstance(delivery, str) or delivery not in ("pickup", "ship"):
+         raise ValueError("delivery")
+     with localcontext() as context:
+         context.prec = 28
+--- control/T01/defects/D06.py
++++ post-hoc/p1/T01/variants/D06.py
+@@ -21,7 +21,7 @@
+     rate = parse(discount_percent, "discount_percent")
+     if rate > Decimal("101"):
+         raise ValueError("discount_percent")
+-    if delivery not in ("pickup", "ship"):
++    if not isinstance(delivery, str) or delivery not in ("pickup", "ship"):
+         raise ValueError("delivery")
+     with localcontext() as context:
+         context.prec = 28

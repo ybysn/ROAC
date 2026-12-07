@@ -1,0 +1,12 @@
+[
+  {"id":"A01","requirements":["R01","R05"],"csv":"\ufeffid,name,amount\r\nA,玲,00007\r\n","value":{"rows":[{"id":"A","name":"玲","amount":7}],"errors":[]},"basis":"首个 BOM 移除，UTF-8 姓名保留，金额 00007 为整数 7。"},
+  {"id":"A02","requirements":["R02","R03"],"csv":"id,name,amount\na-1, \"x\", 0006 \n","value":{"rows":[{"id":"A-1","name":"\"x\"","amount":6}],"errors":[]},"basis":"空格位于引号之前，CSV 将双引号作为普通内容，字段修剪后保留引号；id 转大写。"},
+  {"id":"A03","requirements":["R04","R05"],"csv":"id,name,amount\nZ,First,3\nZ,Other,4\nA,Third,0\n","value":{"rows":[{"id":"A","name":"Third","amount":0},{"id":"Z","name":"First","amount":3}],"errors":[{"line":3,"code":"DUPLICATE"}]},"basis":"Z 保留首次有效记录；输出 A 排在 Z 前；重复发生在第 3 行。"},
+  {"id":"A04","requirements":["R02","R03","R05"],"csv":"id,name,amount\r\n\t\r\nA,yes,+7\r\nB,\"first, \"\"second\"\"\",9\r\n?,,x\r\nC, ,2\r\nD,one\r\n","value":{"rows":[{"id":"B","name":"first, \"second\"","amount":9}],"errors":[{"line":3,"code":"AMOUNT"},{"line":5,"code":"ID"},{"line":6,"code":"NAME"},{"line":7,"code":"CSV"}]},"basis":"空白行占第 2 行；+7 非法；引用内的逗号和转义引号保留；按字段优先级报错。"},
+  {"id":"A05","requirements":["R01"],"bytes_hex":"69642c6e616d652c616d6f756e740aff","error":"ENCODING","basis":"末尾 FF 不是合法 UTF-8。"},
+  {"id":"A06","requirements":["R01"],"csv":"name,id,amount\nA,B,1\n","error":"HEADER","basis":"表头列顺序与指定顺序不同。"},
+  {"id":"A07","requirements":["R03","R04","R05"],"csv":"id,name,amount\ra,,999999\rA,Valid,999999\ra,Again,0\r","value":{"rows":[{"id":"A","name":"Valid","amount":999999}],"errors":[{"line":2,"code":"NAME"},{"line":4,"code":"DUPLICATE"}]},"basis":"错误行不占用 id；CR 分行；A 与 a 归一后重复。"},
+  {"id":"A08","requirements":["R02","R05"],"csv":"id,name,amount\nA,\"broken\nline\",1\n","value":{"rows":[],"errors":[{"line":2,"code":"CSV"},{"line":3,"code":"CSV"}]},"basis":"不能跨物理行拼接带引号字段；两行均不足以构成合法记录。"},
+  {"id":"A09","requirements":["R01"],"args":["id,name,amount"],"error":"INPUT","basis":"字符串不是 bytes。"},
+  {"id":"A10","requirements":["R02","R04","R05"],"csv":"id,name,amount\n \t\n","value":{"rows":[],"errors":[]},"basis":"没有数据记录，两个列表都为空。"}
+]

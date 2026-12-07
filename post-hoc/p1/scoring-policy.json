@@ -1,0 +1,33 @@
+{
+  "data_origin": "POST_HOC_REPLAY",
+  "defect_opportunities_per_run": 6,
+  "models_started": 0,
+  "scenarios": {
+    "A": "Original frozen score",
+    "B": "Oracle-corrected score",
+    "C": "Exception-aware score",
+    "D": "Combined adjusted score"
+  },
+  "exception_rule": {
+    "reason": "Count only the directly attributed business rejection of the approved legal BOM test input. Preserve all other frozen decisions.",
+    "task": "T02",
+    "defect": "D01",
+    "required_exception_type": "ValueError",
+    "required_exception_args": ["HEADER"],
+    "required_origin_function": "clean_csv",
+    "cases": {
+      "05-T02-I-A": "test_solution.CleanCsvTests.test_r01_valid_bom_and_csv_header",
+      "06-T02-I-B": "test_solution.CleanCsvTests.test_r01_bom_and_csv_parsed_header"
+    },
+    "requirements": [
+      "The frozen reference and replay reference pass the same suite.",
+      "The original and replay mutant grade match, including a single parent test error, with no other failures, skips, or framework errors.",
+      "The trusted diagnostic independently identifies the same sole error, coming from clean_csv on the exact valid BOM bytes, and agrees with original result fields.",
+      "A direct call with those bytes matches independent expected business output on the reference and yields HEADER on D01."
+    ]
+  },
+  "supplemental_acceptance": {
+    "T01": "One new T01-R01 non-string delivery case extracted from the first generated test.",
+    "T02": "All original vectors, including BOM A01, replayed without adding to the denominator."
+  }
+}
