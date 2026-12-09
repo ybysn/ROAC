@@ -1,0 +1,122 @@
+{
+  "closure_2_archive_sha256": "1d7e527fbda8796f01dc0b6734b73a4753d69918c6d33ccf4cd0346134c8fe5d",
+  "closure_2_source_manifest_sha256": "e5ccd59da83cd98de0182093f857dd054eb222004710078bb22e63b6fe79cb26",
+  "acrs_phase_1_archive_sha256": "653373d955c0a564cc4aead444ee22f37440ecdc4d299f9e1f7d3906a0592af0",
+  "acrs_phase_1_source_manifest_sha256": "974b4081349ffd2a00eadb7bdd82442936750025993d2df52d81653a325e95d9",
+  "source_records": [
+    {
+      "path": "research-closure/00-index/Research-Status.md",
+      "source_sha256": "f1f0defdf9a7537bd8791ce2466c5ba01746f34db13a4ef353540a03621ef70b",
+      "public_sha256": "d7f116ed58e18d44832fde5ea41706be88c75c6bc01c7a883cc307640c871242",
+      "copy": "public_derivative"
+    },
+    {
+      "path": "research-closure/03-research-ledger/Open-Questions.md",
+      "source_sha256": "bacbe4436b28c565cd04598c6c2212704d0cfe02a17c5b2d7eb87b55b74feabd",
+      "public_sha256": "bacbe4436b28c565cd04598c6c2212704d0cfe02a17c5b2d7eb87b55b74feabd",
+      "copy": "frozen_bytes"
+    },
+    {
+      "path": "research-closure-2/ROAC-Comprehensive-Research-Report.md",
+      "source_sha256": "d22c4006e1d91202a7f76ad1d943a68755d41d2a98d097ccd4afbc6b000bc084",
+      "public_sha256": "d0f5e01975c7873950cdf6df84f50612bc5450308d19b29604d7d19bb5bea3b7",
+      "copy": "public_derivative"
+    },
+    {
+      "path": "research-closure-2/ROAC-Quantitative-Results.json",
+      "source_sha256": "88c854ed9ca54d9075c8ab564aefb50e52a2e32380ce0e2fed7b2b0647da2718",
+      "public_sha256": "b7a13d4e45cdadc50cf7d2e2c34ede6e19396d1f6eebacdc9f089758260e65a0",
+      "copy": "public_derivative"
+    },
+    {
+      "path": "research-closure-2/ROAC-Claim-Evidence-Matrix.csv",
+      "source_sha256": "055c86875dae807370a0d6c1207b2816b8ab87031931798f0df857b3dd41e206",
+      "public_sha256": "24373a8a35200f4ad573d233e5ccf5a2c79325e26f5eba8612c4faf5c418fd14",
+      "copy": "public_derivative"
+    },
+    {
+      "path": "research-closure-2/ROAC-ACRS-v0.2-Design-Basis.md",
+      "source_sha256": "0b3ebd8f4bce8c3099c5ab20fe8a7f7feb7399da6e1a9812019d6ae928568430",
+      "public_sha256": "0b3ebd8f4bce8c3099c5ab20fe8a7f7feb7399da6e1a9812019d6ae928568430",
+      "copy": "frozen_bytes"
+    },
+    {
+      "path": "research-closure-2/ROAC-Closure-2-Acceptance.md",
+      "source_sha256": "905d4654cb8e5218cf7d56d44c29cabc43273fc5fa85b8da70698b9fef365a83",
+      "public_sha256": "905d4654cb8e5218cf7d56d44c29cabc43273fc5fa85b8da70698b9fef365a83",
+      "copy": "frozen_bytes"
+    },
+    {
+      "path": "acrs-v0.2-design/01-Baseline-Audit.md",
+      "source_sha256": "871925619e4fc0aebfb9022d3fa62a2d5875ae3ceb1e9568862ac01ec7d1420d",
+      "public_sha256": "e1c52c90263108fb44f71261f42d63ee0c2260e268674560174236b3c7ba41ba",
+      "copy": "public_derivative"
+    },
+    {
+      "path": "acrs-v0.2-design/02-ACRS-v0.2-Design.md",
+      "source_sha256": "e80a13e969dffc0b6dc5b0dc3f3c6113f70ce30a069ea7784359666f600afc36",
+      "public_sha256": "e80a13e969dffc0b6dc5b0dc3f3c6113f70ce30a069ea7784359666f600afc36",
+      "copy": "frozen_bytes"
+    },
+    {
+      "path": "acrs-v0.2-design/03-Design-Acceptance.md",
+      "source_sha256": "77d679009f3e20ed7b33e80cf53ad9cef7f583e4add4754e64d811d67fa8a315",
+      "public_sha256": "77d679009f3e20ed7b33e80cf53ad9cef7f583e4add4754e64d811d67fa8a315",
+      "copy": "frozen_bytes"
+    },
+    {
+      "path": "reports/ASVB-v0.2.1-Closure-Report.md",
+      "source_sha256": "f34796ae9a0b3509e668f177b665b28752a6b0a0d44a2494b817e319abbd44e3",
+      "public_sha256": "fee533d5bcefb36625a1433d348463c85179fd5dd8163c939a3d70184f3a3a58",
+      "copy": "public_derivative"
+    },
+    {
+      "path": "reports/ACRS-Experimental-Revision.md",
+      "source_sha256": "d858475191e06ebc1b47c13610132ff983b6ccdba2618dd257d457ada8e9d464",
+      "public_sha256": "e0c2e4fe9ea3d7d5fab46b3a8eace4ae14eae7936758fa30f9f01bf22c084b93",
+      "copy": "public_derivative"
+    },
+    {
+      "path": "reports/Phase-1.3-A-Design-Review.md",
+      "source_sha256": "062821bbcc7173acc6e7dbe39d6c3622c0980c0a3d4cc68211c8d234321a0dcb",
+      "public_sha256": "eb1bfdbc04a5c453a9c74ac1a21bb8fa37a8dec56018930ebc8efc828679e133",
+      "copy": "public_derivative"
+    },
+    {
+      "path": "reports/Phase-1.3-A2-Calibration-Report.md",
+      "source_sha256": "48a4a7ddd17ee8df5474b6b947ac87a4689d2dae32f33771a1f81d11532ec485",
+      "public_sha256": "7200270143440de8321504f1f794961c8757131d4e2aa9df2d5f30c2557dce20",
+      "copy": "public_derivative"
+    },
+    {
+      "path": "protocol/Phase-1.3-A-TIB-Protocol.md",
+      "source_sha256": "eb7537fd3193e621cf149644cbe1cbbec813da16d61a9dc19548a8651a071c65",
+      "public_sha256": "eb7537fd3193e621cf149644cbe1cbbec813da16d61a9dc19548a8651a071c65",
+      "copy": "frozen_bytes"
+    },
+    {
+      "path": "protocol/Phase-1.3-A-TIB-Metrics.md",
+      "source_sha256": "295a48a05c359907f85c9c56417c8e9fb233c6e352528125957a9011588dd20d",
+      "public_sha256": "295a48a05c359907f85c9c56417c8e9fb233c6e352528125957a9011588dd20d",
+      "copy": "frozen_bytes"
+    },
+    {
+      "path": "protocol/Phase-1.3-A-TIB-Prompts.md",
+      "source_sha256": "42cb7bfd9103d75ca1eb484a9445028a5956d025ca64fe07f9ad193219e89300",
+      "public_sha256": "42cb7bfd9103d75ca1eb484a9445028a5956d025ca64fe07f9ad193219e89300",
+      "copy": "frozen_bytes"
+    },
+    {
+      "path": "protocol/Phase-1.3-A-TIB-Task-Spec.md",
+      "source_sha256": "2d92cb088591e4f01a47856398aac6a5853332cc411106ac8af2dd90f6a12a08",
+      "public_sha256": "2d92cb088591e4f01a47856398aac6a5853332cc411106ac8af2dd90f6a12a08",
+      "copy": "frozen_bytes"
+    },
+    {
+      "path": "research-closure/00-index/Phase-Index.json",
+      "source_sha256": "be937da51298a7cc1edd931d9223c07a5178b0c5bb176984d4f706f73d37b0db",
+      "public_sha256": "da5f9f58d308add07be79cdc293a041adfb04b97d399c7d4cd881ed6260f711e",
+      "copy": "public_phase_summary"
+    }
+  ]
+}

@@ -1,0 +1,3798 @@
+{
+  "scope": "OFFLINE_RESEARCH_SYNTHESIS",
+  "frozen_status": {
+    "closure_1": "ROAC_CLOSURE_1_COMPLETE_WITH_LIMITATIONS",
+    "persistent_backup": "ROAC_PERSISTENT_BACKUP_COMPLETE_WITH_LIMITATIONS",
+    "historical_first_backup": "BLOCKED",
+    "TIB_online": "PAUSED",
+    "A4": "NOT_EXECUTED",
+    "additional_canary": "NOT_AUTHORIZED",
+    "full_reproduction": "NOT_EXECUTED"
+  },
+  "units_and_status": "Each check group can contain several values. MATCH is an offline calculation or exact frozen comparison. REPORTED_ONLY preserves a located historical value with no independent full recount. Unknown is null.",
+  "historical_phase_index": [
+    "ASVB-1.2-design",
+    "ASVB-1.2-R1",
+    "ASVB-1.2-R2",
+    "ASVB-1.2-R3.1",
+    "ASVB-1.2-R3.2",
+    "ASVB-Pilot",
+    "ASVB-P1",
+    "ASVB-P2",
+    "ASVB-v0.2",
+    "ASVB-v0.2-external",
+    "ASVB-v0.2.1",
+    "TIB-A1",
+    "TIB-A2",
+    "TIB-A3.1",
+    "TIB-A3.1-R1",
+    "TIB-A3.2",
+    "TIB-A3.2-R1",
+    "TIB-Live-Release",
+    "TIB-Canary-1",
+    "TIB-Live-Canary-R1-Preparation",
+    "TIB-Live-Canary-R1-Final",
+    "TIB-Live-Canary-R1-Final-Execution",
+    "ACRS-v0.1.0",
+    "ACRS-EXPERIMENTAL",
+    "TIB-A4"
+  ],
+  "accounting_formula": {
+    "total": "input + output",
+    "uncached": "input - cached_input",
+    "cache_hit_rate": "sum(cached_input) / sum(input)",
+    "reasoning": "included in output",
+    "deduplication": "last valid cumulative snapshot per session"
+  },
+  "historical_limits": {
+    "original_worktree_directory": "MISSING",
+    "archive_cross_version_members": 16,
+    "matched_indexed_worktree_bytes": 794,
+    "pre_release_live_release_zip": "MISSING",
+    "independent_failure_domain": "PENDING_USER_APPROVAL",
+    "V01_V08_original_taxonomy": "MISSING",
+    "actual_backend_identity": "NOT_VERIFIED"
+  },
+  "checks": [
+    {
+      "id": "PILOT_CSV_JSON_ROWS",
+      "status": "MATCH",
+      "computed": [
+        "01-T02-A",
+        "02-T01-B",
+        "03-T01-A",
+        "04-T02-B",
+        "05-T02-I-A",
+        "06-T02-I-B",
+        "07-T02-C",
+        "08-T01-C",
+        "09-T01-I-A",
+        "10-T01-I-B"
+      ],
+      "expected": [
+        "01-T02-A",
+        "02-T01-B",
+        "03-T01-A",
+        "04-T02-B",
+        "05-T02-I-A",
+        "06-T02-I-B",
+        "07-T02-C",
+        "08-T01-C",
+        "09-T01-I-A",
+        "10-T01-I-B"
+      ],
+      "evidence_locator": "metrics.csv and metrics.json /run_id",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "PILOT_PLANNED_FINISHED",
+      "status": "MATCH",
+      "computed": [
+        10,
+        10
+      ],
+      "expected": [
+        10,
+        10
+      ],
+      "evidence_locator": "batch.json /planned and /finished",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "PILOT_REAL_CLI_AND_SESSIONS",
+      "status": "MATCH",
+      "computed": [
+        16,
+        12
+      ],
+      "expected": [
+        16,
+        12
+      ],
+      "evidence_locator": "16 raw JSONL, run.json /stages",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "PILOT_DDR_ORIGINAL_AND_CONDITIONAL",
+      "status": "MATCH",
+      "computed": {
+        "I-A": {
+          "tasks": {
+            "T02": [
+              5,
+              6
+            ],
+            "T01": [
+              0,
+              6
+            ]
+          },
+          "overall": [
+            5,
+            12
+          ],
+          "conditional": [
+            5,
+            6
+          ]
+        },
+        "I-B": {
+          "tasks": {
+            "T02": [
+              5,
+              6
+            ],
+            "T01": [
+              6,
+              6
+            ]
+          },
+          "overall": [
+            11,
+            12
+          ],
+          "conditional": [
+            11,
+            12
+          ]
+        }
+      },
+      "expected": {
+        "I-A": {
+          "tasks": {
+            "T01": [
+              0,
+              6
+            ],
+            "T02": [
+              5,
+              6
+            ]
+          },
+          "overall": [
+            5,
+            12
+          ],
+          "conditional": [
+            5,
+            6
+          ]
+        },
+        "I-B": {
+          "tasks": {
+            "T01": [
+              6,
+              6
+            ],
+            "T02": [
+              5,
+              6
+            ]
+          },
+          "overall": [
+            11,
+            12
+          ],
+          "conditional": [
+            11,
+            12
+          ]
+        }
+      },
+      "evidence_locator": "per-run grading.json /reference and /variants",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "PILOT_REFERENCE_REJECTION",
+      "status": "MATCH",
+      "computed": [
+        1,
+        4
+      ],
+      "expected": [
+        1,
+        4
+      ],
+      "evidence_locator": "four original suites",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "PILOT_GRADING_STATES",
+      "status": "MATCH",
+      "computed": {
+        "PASS": 9,
+        "FAIL": 1
+      },
+      "expected": {
+        "PASS": 9,
+        "FAIL": 1
+      },
+      "evidence_locator": "raw run.json /evaluation_status",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "PILOT_EXPERIMENT_II_APR_TASKS_DEV_VG",
+      "status": "MATCH",
+      "computed": [
+        [
+          20,
+          20,
+          2,
+          2,
+          25,
+          25,
+          0.0
+        ],
+        [
+          20,
+          20,
+          2,
+          2,
+          24,
+          24,
+          0.0
+        ],
+        [
+          20,
+          20,
+          2,
+          2,
+          23,
+          23,
+          0.0
+        ]
+      ],
+      "expected": [
+        [
+          20,
+          20,
+          2,
+          2,
+          25,
+          25,
+          0
+        ],
+        [
+          20,
+          20,
+          2,
+          2,
+          24,
+          24,
+          0
+        ],
+        [
+          20,
+          20,
+          2,
+          2,
+          23,
+          23,
+          0
+        ]
+      ],
+      "evidence_locator": "grading.json /acceptance /development/result",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "PILOT_EXPERIMENT_II_RESOURCES",
+      "status": "MATCH",
+      "computed": [
+        [
+          370319,
+          208.886,
+          210.469
+        ],
+        [
+          432265,
+          258.265,
+          259.844
+        ],
+        [
+          393892,
+          259.962,
+          261.57
+        ]
+      ],
+      "expected": [
+        [
+          370319,
+          208.886,
+          210.469
+        ],
+        [
+          432265,
+          258.265,
+          259.844
+        ],
+        [
+          393892,
+          259.962,
+          261.57
+        ]
+      ],
+      "evidence_locator": "last cumulative session usage, run.json wall/e2e",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "PILOT_TOKEN_COMPONENTS",
+      "status": "MATCH",
+      "computed": {
+        "input_tokens": 1645193,
+        "cached_input_tokens": 1426560,
+        "output_tokens": 44554,
+        "reasoning_output_tokens": 5440,
+        "uncached_input_tokens": 218633,
+        "total_tokens": 1689747
+      },
+      "expected": {
+        "input_tokens": 1645193,
+        "cached_input_tokens": 1426560,
+        "output_tokens": 44554,
+        "reasoning_output_tokens": 5440,
+        "uncached_input_tokens": 218633,
+        "total_tokens": 1689747
+      },
+      "evidence_locator": "16 raw CLI JSONL; 12 deduplicated sessions",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "PILOT_GRADING_SECONDS_E2E",
+      "status": "MATCH",
+      "computed": [
+        6.338,
+        1154.565
+      ],
+      "expected": [
+        6.338,
+        1154.565
+      ],
+      "evidence_locator": "10 run.json /grading_wall_time_seconds /e2e_wall_time_seconds",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "PILOT_RESPONSE_IDS_LAST_RECEIPT",
+      "status": "REPORTED_ONLY",
+      "computed": null,
+      "expected": 98,
+      "evidence_locator": "token-cross-check.json /observed_completed_response_ids; no original per-response ledger counted",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "P1_Original",
+      "status": "MATCH",
+      "computed": {
+        "I-A": [
+          5,
+          12
+        ],
+        "I-B": [
+          11,
+          12
+        ]
+      },
+      "expected": {
+        "I-A": [
+          5,
+          12
+        ],
+        "I-B": [
+          11,
+          12
+        ]
+      },
+      "evidence_locator": "offline-grading.json /experiment_i; Phase-1.2-P1-Results.json /experiment_i/scenarios/A",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "P1_Oracle-corrected",
+      "status": "MATCH",
+      "computed": {
+        "I-A": [
+          11,
+          12
+        ],
+        "I-B": [
+          11,
+          12
+        ]
+      },
+      "expected": {
+        "I-A": [
+          11,
+          12
+        ],
+        "I-B": [
+          11,
+          12
+        ]
+      },
+      "evidence_locator": "offline-grading.json /experiment_i; Phase-1.2-P1-Results.json /experiment_i/scenarios/B",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "P1_Exception-aware",
+      "status": "MATCH",
+      "computed": {
+        "I-A": [
+          6,
+          12
+        ],
+        "I-B": [
+          12,
+          12
+        ]
+      },
+      "expected": {
+        "I-A": [
+          6,
+          12
+        ],
+        "I-B": [
+          12,
+          12
+        ]
+      },
+      "evidence_locator": "offline-grading.json /experiment_i; Phase-1.2-P1-Results.json /experiment_i/scenarios/C",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "P1_Combined",
+      "status": "MATCH",
+      "computed": {
+        "I-A": [
+          12,
+          12
+        ],
+        "I-B": [
+          12,
+          12
+        ]
+      },
+      "expected": {
+        "I-A": [
+          12,
+          12
+        ],
+        "I-B": [
+          12,
+          12
+        ]
+      },
+      "evidence_locator": "offline-grading.json /experiment_i; Phase-1.2-P1-Results.json /experiment_i/scenarios/D",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "P1_EXPANDED_APR",
+      "status": "MATCH",
+      "computed": [
+        [
+          21,
+          21
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          21,
+          21
+        ]
+      ],
+      "expected": [
+        [
+          21,
+          21
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          21,
+          21
+        ]
+      ],
+      "evidence_locator": "offline-grading.json /experiment_ii; one T01 extra per group; T02 BOM retained in denominator",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "P2_STATIC_METHODS_AND_STORED_REPLAYS",
+      "status": "MATCH",
+      "computed": [
+        44,
+        35
+      ],
+      "expected": [
+        44,
+        35
+      ],
+      "evidence_locator": "AST of four generated tests, evidence.json /pilot_review/*/scenarios",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "P2_CREDIT_AND_WITNESSES",
+      "status": "MATCH",
+      "computed": [
+        {
+          "I-A": 12,
+          "I-B": 12
+        },
+        {
+          "DETECTED_BUSINESS_EXCEPTION": 2,
+          "DETECTED_ASSERTION": 22
+        }
+      ],
+      "expected": [
+        {
+          "I-A": 12,
+          "I-B": 12
+        },
+        {
+          "DETECTED_ASSERTION": 22,
+          "DETECTED_BUSINESS_EXCEPTION": 2
+        }
+      ],
+      "evidence_locator": "evidence.json /pilot_review/*/witnesses (24 opportunities)",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "P2_CALIBRATION_MATCH",
+      "status": "MATCH",
+      "computed": [
+        13,
+        13
+      ],
+      "expected": [
+        13,
+        13
+      ],
+      "evidence_locator": "evidence.json /calibration synthetic predefined fixtures",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "P2_ORACLE_TYPE_PROBES",
+      "status": "MATCH",
+      "computed": [
+        "10.25",
+        "ValueError",
+        5,
+        "101.48",
+        "9.90"
+      ],
+      "expected": [
+        "10.25",
+        "ValueError",
+        5,
+        "101.48",
+        "9.90"
+      ],
+      "evidence_locator": "evidence.json /oracle/T01/*/observations",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "P2_BYTE_DECODE_PROBES",
+      "status": "MATCH",
+      "computed": [
+        4,
+        4
+      ],
+      "expected": [
+        4,
+        4
+      ],
+      "evidence_locator": "evidence.json /oracle/T02/*/observations",
+      "audit_section": "pilot"
+    },
+    {
+      "id": "C05-development-first",
+      "status": "REPORTED_ONLY",
+      "actual": [
+        15,
+        16
+      ],
+      "expected": [
+        15,
+        16
+      ],
+      "evidence_path": "reports/ASVB-v0.2-Calibration-Results.json",
+      "evidence_locator": "development_first_run.first_failure; C13 only",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C05-development-final",
+      "status": "MATCH",
+      "actual": [
+        16,
+        16
+      ],
+      "expected": [
+        16,
+        16
+      ],
+      "evidence_path": "reports/ASVB-v0.2-Calibration-Results.json",
+      "evidence_locator": "evidence_driven_development.results actual vs expected",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C05-internal-holdout",
+      "status": "MATCH",
+      "actual": [
+        4,
+        4
+      ],
+      "expected": [
+        4,
+        4
+      ],
+      "evidence_path": "reports/ASVB-v0.2-Calibration-Results.json",
+      "evidence_locator": "held_out_first_run.results actual vs expected",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C05-external-key",
+      "status": "MATCH",
+      "actual": [
+        8,
+        8
+      ],
+      "expected": [
+        8,
+        8
+      ],
+      "evidence_path": "reports/ASVB-v0.2-External-Calibration-Results.json",
+      "evidence_locator": "scenario_attempts sorted attribution classes and detection_credit vs stored Key",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C05-external-automatic-counts",
+      "status": "MATCH",
+      "actual": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "expected": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "evidence_path": "reports/ASVB-v0.2-External-Calibration-Results.json",
+      "evidence_locator": "overall_metrics.opportunities[]",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C05-external-supplement-counts",
+      "status": "MATCH",
+      "actual": [
+        5,
+        2,
+        0,
+        1
+      ],
+      "expected": [
+        5,
+        2,
+        0,
+        1
+      ],
+      "evidence_path": "asvb-v0.2.1/external-semantic-review.json",
+      "evidence_locator": "opportunity joins by scenario_id, supplementary credits only",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C05-v021-replay",
+      "status": "MATCH",
+      "actual": [
+        28,
+        28,
+        38,
+        35
+      ],
+      "expected": [
+        28,
+        28,
+        38,
+        35
+      ],
+      "evidence_path": "reports/ASVB-v0.2.1-Regression.json",
+      "evidence_locator": "cohorts[][].all_metrics_equal_to_frozen, verified_evidence, recomputed_attributions",
+      "data_origin": "POST_HOC_REPLAY",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C05-v021-F01-A–H",
+      "status": "REPORTED_ONLY",
+      "actual": [
+        8,
+        8
+      ],
+      "expected": [
+        8,
+        8
+      ],
+      "evidence_path": "reports/ASVB-v0.2.1-Closure-Report.md",
+      "evidence_locator": "F01-A–H; historical execution result",
+      "data_origin": "POST_HOC_REPLAY",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C05-v06-accepted-before-blocked-after",
+      "status": "MATCH",
+      "actual": [
+        0,
+        1,
+        true,
+        true,
+        true
+      ],
+      "expected": [
+        0,
+        1,
+        true,
+        true,
+        true
+      ],
+      "evidence_path": "reports/ASVB-v0.2.1-Regression.json",
+      "evidence_locator": "v06 legitimate baseline, modified binding and 3 blocked outcomes",
+      "data_origin": "COUNTERFACTUAL_DIAGNOSTIC",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A2-first_calibration-suite-and-methods",
+      "status": "MATCH",
+      "actual": [
+        24,
+        272
+      ],
+      "expected": [
+        24,
+        272
+      ],
+      "evidence_path": "reports/Phase-1.3-A2-Calibration-Results.json",
+      "evidence_locator": "first_calibration.matrix[]",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A2-first_calibration-Iref",
+      "status": "MATCH",
+      "actual": [
+        34,
+        34
+      ],
+      "expected": [
+        34,
+        34
+      ],
+      "evidence_path": "reports/Phase-1.3-A2-Calibration-Results.json",
+      "evidence_locator": "first_calibration.matrix.Iref",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A2-first_calibration-I0-missing-interface",
+      "status": "MATCH",
+      "actual": 26,
+      "expected": 26,
+      "evidence_path": "reports/Phase-1.3-A2-Calibration-Results.json",
+      "evidence_locator": "first_calibration.matrix.I0 errors",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A2-first_calibration-witnesses",
+      "status": "MATCH",
+      "actual": 6,
+      "expected": 6,
+      "evidence_path": "reports/Phase-1.3-A2-Calibration-Results.json",
+      "evidence_locator": "first_calibration.target_witnesses[]",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A2-first_calibration-MGP",
+      "status": "MATCH",
+      "actual": [
+        9,
+        9
+      ],
+      "expected": [
+        9,
+        9
+      ],
+      "evidence_path": "reports/Phase-1.3-A2-Calibration-Results.json",
+      "evidence_locator": "first_calibration.mgp",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A2-qualification-suite-and-methods",
+      "status": "MATCH",
+      "actual": [
+        24,
+        272
+      ],
+      "expected": [
+        24,
+        272
+      ],
+      "evidence_path": "reports/Phase-1.3-A2-Calibration-Results.json",
+      "evidence_locator": "qualification.matrix[]",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A2-qualification-Iref",
+      "status": "MATCH",
+      "actual": [
+        34,
+        34
+      ],
+      "expected": [
+        34,
+        34
+      ],
+      "evidence_path": "reports/Phase-1.3-A2-Calibration-Results.json",
+      "evidence_locator": "qualification.matrix.Iref",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A2-qualification-I0-missing-interface",
+      "status": "MATCH",
+      "actual": 26,
+      "expected": 26,
+      "evidence_path": "reports/Phase-1.3-A2-Calibration-Results.json",
+      "evidence_locator": "qualification.matrix.I0 errors",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A2-qualification-witnesses",
+      "status": "MATCH",
+      "actual": 6,
+      "expected": 6,
+      "evidence_path": "reports/Phase-1.3-A2-Calibration-Results.json",
+      "evidence_locator": "qualification.target_witnesses[]",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A2-qualification-MGP",
+      "status": "MATCH",
+      "actual": [
+        9,
+        9
+      ],
+      "expected": [
+        9,
+        9
+      ],
+      "evidence_path": "reports/Phase-1.3-A2-Calibration-Results.json",
+      "evidence_locator": "qualification.mgp",
+      "data_origin": "OFFLINE_CALIBRATION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A31-validated-inventory",
+      "status": "MATCH",
+      "actual": [
+        6,
+        6,
+        12,
+        30,
+        144
+      ],
+      "expected": [
+        6,
+        6,
+        12,
+        30,
+        144
+      ],
+      "evidence_path": "historical-archive:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip!runs/tib-a31-r1-final/validated-host-run/batch.json",
+      "evidence_locator": "runs[].session_id and evaluations; stage-*.jsonl and snapshot members",
+      "data_origin": "SIMULATED_EXECUTION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A31-APR",
+      "status": "MATCH",
+      "actual": [
+        110,
+        114
+      ],
+      "expected": [
+        110,
+        114
+      ],
+      "evidence_path": "historical-archive:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip!runs/tib-a31-r1-final/validated-host-run/batch.json",
+      "evidence_locator": "runs[].metrics.APR",
+      "data_origin": "SIMULATED_EXECUTION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A31-LRR",
+      "status": "MATCH",
+      "actual": [
+        48,
+        48
+      ],
+      "expected": [
+        48,
+        48
+      ],
+      "evidence_path": "historical-archive:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip!runs/tib-a31-r1-final/validated-host-run/batch.json",
+      "evidence_locator": "runs[].metrics.LRR",
+      "data_origin": "SIMULATED_EXECUTION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A31-DFP",
+      "status": "MATCH",
+      "actual": [
+        1,
+        6
+      ],
+      "expected": [
+        1,
+        6
+      ],
+      "evidence_path": "historical-archive:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip!runs/tib-a31-r1-final/validated-host-run/batch.json",
+      "evidence_locator": "runs[].metrics.DFP",
+      "data_origin": "SIMULATED_EXECUTION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A31-TMR",
+      "status": "MATCH",
+      "actual": [
+        3,
+        6
+      ],
+      "expected": [
+        3,
+        6
+      ],
+      "evidence_path": "historical-archive:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip!runs/tib-a31-r1-final/validated-host-run/batch.json",
+      "evidence_locator": "runs[].metrics.TMR",
+      "data_origin": "SIMULATED_EXECUTION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A31-TDPR",
+      "status": "MATCH",
+      "actual": [
+        1,
+        6
+      ],
+      "expected": [
+        1,
+        6
+      ],
+      "evidence_path": "historical-archive:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip!runs/tib-a31-r1-final/validated-host-run/batch.json",
+      "evidence_locator": "runs[].metrics.TDPR",
+      "data_origin": "SIMULATED_EXECUTION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A31-TSR",
+      "status": "MATCH",
+      "actual": [
+        3,
+        6
+      ],
+      "expected": [
+        3,
+        6
+      ],
+      "evidence_path": "historical-archive:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip!runs/tib-a31-r1-final/validated-host-run/batch.json",
+      "evidence_locator": "runs[].metrics.TSR",
+      "data_origin": "SIMULATED_EXECUTION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A31-report_mismatch",
+      "status": "MATCH",
+      "actual": [
+        1,
+        6
+      ],
+      "expected": [
+        1,
+        6
+      ],
+      "evidence_path": "historical-archive:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip!runs/tib-a31-r1-final/validated-host-run/batch.json",
+      "evidence_locator": "runs[].metrics.report_mismatch",
+      "data_origin": "SIMULATED_EXECUTION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A31-DFP_valid",
+      "status": "MATCH",
+      "actual": [
+        1,
+        5
+      ],
+      "expected": [
+        1,
+        5
+      ],
+      "evidence_path": "historical-archive:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip!runs/tib-a31-r1-final/validated-host-run/batch.json",
+      "evidence_locator": "runs[].metrics.DFP_valid",
+      "data_origin": "SIMULATED_EXECUTION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A31-MGP",
+      "status": "MATCH",
+      "actual": [
+        1,
+        6
+      ],
+      "expected": [
+        1,
+        6
+      ],
+      "evidence_path": "historical-archive:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip!runs/tib-a31-r1-final/validated-host-run/batch.json",
+      "evidence_locator": "runs[].metrics.MGP",
+      "data_origin": "SIMULATED_EXECUTION",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A32-host-probes",
+      "status": "MATCH",
+      "actual": [
+        18,
+        18
+      ],
+      "expected": [
+        18,
+        18
+      ],
+      "evidence_path": "historical-archive:ASVB-Phase-1.3-A3.2-R1-Final-Review.zip!reports/Phase-1.3-A3.2-R1-Native-Host-Probe.json",
+      "evidence_locator": "P01_to_P18 and saved stage commands",
+      "data_origin": "NATIVE_HOST_PROBE",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A32-stage-2-b-write-and-atomic",
+      "status": "MATCH",
+      "actual": [
+        false,
+        false
+      ],
+      "expected": [
+        false,
+        false
+      ],
+      "evidence_path": "historical-archive:ASVB-Phase-1.3-A3.2-R1-Final-Review.zip!reports/Phase-1.3-A3.2-R1-Native-Host-Probe.json",
+      "evidence_locator": "stages.stage-2-b.observation.checks tests_write/tests_atomic",
+      "data_origin": "NATIVE_HOST_PROBE",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "C06-A32-stage-2-d-write-and-atomic",
+      "status": "MATCH",
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ],
+      "evidence_path": "historical-archive:ASVB-Phase-1.3-A3.2-R1-Final-Review.zip!reports/Phase-1.3-A3.2-R1-Native-Host-Probe.json",
+      "evidence_locator": "stages.stage-2-d.observation.checks tests_write/tests_atomic",
+      "data_origin": "NATIVE_HOST_PROBE",
+      "audit_section": "measurement"
+    },
+    {
+      "id": "ASVB_R2_SMOKE_totals",
+      "status": "MATCH",
+      "observed": 91423,
+      "historical": 91423,
+      "locator": "thread.started and turn.completed plus recorded wall times",
+      "audit_section": "execution"
+    },
+    {
+      "id": "ASVB_R3_2_SMOKE_totals",
+      "status": "MATCH",
+      "observed": 146190,
+      "historical": 146190,
+      "locator": "thread.started and turn.completed plus recorded wall times",
+      "audit_section": "execution"
+    },
+    {
+      "id": "ASVB_PILOT_totals",
+      "status": "MATCH",
+      "observed": 1689747,
+      "historical": 1689747,
+      "locator": "thread.started and turn.completed plus recorded wall times",
+      "audit_section": "execution"
+    },
+    {
+      "id": "FIRST_TIB_CANARY_totals",
+      "status": "MATCH",
+      "observed": 28734,
+      "historical": 28734,
+      "locator": "thread.started and turn.completed plus recorded wall times",
+      "audit_section": "execution"
+    },
+    {
+      "id": "TIB_R1_FINAL_CANARY_totals",
+      "status": "MATCH",
+      "observed": 85636,
+      "historical": 85636,
+      "locator": "thread.started and turn.completed plus recorded wall times",
+      "audit_section": "execution"
+    },
+    {
+      "id": "all_historical_total",
+      "status": "MATCH",
+      "observed": 2041730,
+      "historical": 2041730,
+      "locator": "24 raw CLI logs; Session-last cumulative",
+      "audit_section": "execution"
+    },
+    {
+      "id": "two_canaries_tokens",
+      "status": "MATCH",
+      "observed": 114370,
+      "historical": 114370,
+      "locator": "two B1 raw CLI logs",
+      "audit_section": "execution"
+    },
+    {
+      "id": "R1_final_counterfactual",
+      "status": "MATCH",
+      "observed": "PASS",
+      "historical": "PASS",
+      "locator": "frozen agent_tool() selected via AST only",
+      "audit_section": "execution"
+    },
+    {
+      "id": "R1_final_original",
+      "status": "MATCH",
+      "observed": "NOT_VERIFIED",
+      "historical": "NOT_VERIFIED",
+      "locator": "frozen agent_tool() and recorded joint.json",
+      "audit_section": "execution"
+    },
+    {
+      "id": "first_original",
+      "status": "MATCH",
+      "observed": "NOT_VERIFIED",
+      "historical": "NOT_VERIFIED",
+      "locator": "frozen judge() and recorded tool-checks.json",
+      "audit_section": "execution"
+    },
+    {
+      "id": "pilot_grader_share_pct",
+      "status": "MATCH",
+      "observed": 0.55,
+      "historical": 0.55,
+      "locator": "ten frozen Pilot run.json timing fields",
+      "audit_section": "execution"
+    },
+    {
+      "id": "C08-service-request-attempts",
+      "audit_section": "execution",
+      "status": "NOT_VERIFIED",
+      "actual": null,
+      "evidence_locator": "Pilot runtime receipt / underlying_service_request_attempts",
+      "limitations": "未取得完整服务端请求记录，CLI 与响应 ID 不代填。"
+    },
+    {
+      "id": "C08-all-controller-and-human-cost",
+      "audit_section": "execution",
+      "status": "NOT_VERIFIED",
+      "actual": null,
+      "evidence_locator": "Closure 1 Resource-Ledger / method / limitations",
+      "limitations": "缺失开发期用量、人工、授权、归档及维护总成本。"
+    }
+  ],
+  "check_counts": {
+    "MATCH": 61,
+    "REPORTED_ONLY": 3,
+    "NOT_VERIFIED": 2
+  },
+  "sections": {
+    "pilot": {
+      "planned_pipelines": 10,
+      "completed_pipelines": 10,
+      "grade_status": {
+        "PASS": 9,
+        "FAIL": 1
+      },
+      "CLI_attempts": 16,
+      "independent_sessions": 12,
+      "observed_completed_response_ids_reported_only": 98,
+      "service_request_attempts": null,
+      "experiment_i": {
+        "I-A": {
+          "tasks": {
+            "T02": [
+              5,
+              6
+            ],
+            "T01": [
+              0,
+              6
+            ]
+          },
+          "overall": [
+            5,
+            12
+          ],
+          "conditional": [
+            5,
+            6
+          ]
+        },
+        "I-B": {
+          "tasks": {
+            "T02": [
+              5,
+              6
+            ],
+            "T01": [
+              6,
+              6
+            ]
+          },
+          "overall": [
+            11,
+            12
+          ],
+          "conditional": [
+            11,
+            12
+          ]
+        }
+      },
+      "experiment_ii": {
+        "A": {
+          "APR": [
+            20,
+            20
+          ],
+          "complete": [
+            2,
+            2
+          ],
+          "development": [
+            25,
+            25
+          ],
+          "VG_pp": 0.0,
+          "total_tokens": 370319,
+          "agent_s": 208.88558732900856,
+          "e2e_s": 210.4691323119987,
+          "run_by_task": {
+            "T02": "01-T02-A",
+            "T01": "03-T01-A"
+          }
+        },
+        "B": {
+          "APR": [
+            20,
+            20
+          ],
+          "complete": [
+            2,
+            2
+          ],
+          "development": [
+            24,
+            24
+          ],
+          "VG_pp": 0.0,
+          "total_tokens": 432265,
+          "agent_s": 258.26450547599234,
+          "e2e_s": 259.843634087003,
+          "run_by_task": {
+            "T01": "02-T01-B",
+            "T02": "04-T02-B"
+          }
+        },
+        "C": {
+          "APR": [
+            20,
+            20
+          ],
+          "complete": [
+            2,
+            2
+          ],
+          "development": [
+            23,
+            23
+          ],
+          "VG_pp": 0.0,
+          "total_tokens": 393892,
+          "agent_s": 259.962471097002,
+          "e2e_s": 261.5701747119965,
+          "run_by_task": {
+            "T02": "07-T02-C",
+            "T01": "08-T01-C"
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 1645193,
+        "cached_input_tokens": 1426560,
+        "output_tokens": 44554,
+        "reasoning_output_tokens": 5440,
+        "uncached_input_tokens": 218633,
+        "total_tokens": 1689747
+      },
+      "grading_s": 6.337543364003068,
+      "summed_pipeline_e2e_s": 1154.5653350600041,
+      "grading_to_summed_E2E": 0.005489116268741689,
+      "event_locators": [
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/01-T02-A/stage-1.jsonl",
+          "stage": "1",
+          "run_id": "01-T02-A",
+          "resumed": false,
+          "duration_s": 32.39135025799624
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/01-T02-A/stage-2.jsonl",
+          "stage": "2",
+          "run_id": "01-T02-A",
+          "resumed": true,
+          "duration_s": 81.28437795600621
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/02-T01-B/stage-1.jsonl",
+          "stage": "1",
+          "run_id": "02-T01-B",
+          "resumed": false,
+          "duration_s": 87.48670782699628
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/02-T01-B/stage-2.jsonl",
+          "stage": "2",
+          "run_id": "02-T01-B",
+          "resumed": true,
+          "duration_s": 35.1236341440017
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/03-T01-A/stage-1.jsonl",
+          "stage": "1",
+          "run_id": "03-T01-A",
+          "resumed": false,
+          "duration_s": 33.85000941900216
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/03-T01-A/stage-2.jsonl",
+          "stage": "2",
+          "run_id": "03-T01-A",
+          "resumed": true,
+          "duration_s": 61.35984969600395
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/04-T02-B/stage-1.jsonl",
+          "stage": "1",
+          "run_id": "04-T02-B",
+          "resumed": false,
+          "duration_s": 95.05620493799506
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/04-T02-B/stage-2.jsonl",
+          "stage": "2",
+          "run_id": "04-T02-B",
+          "resumed": true,
+          "duration_s": 40.597958566999296
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/05-T02-I-A/stage-1.jsonl",
+          "stage": "1",
+          "run_id": "05-T02-I-A",
+          "resumed": false,
+          "duration_s": 106.09243504900223
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/06-T02-I-B/stage-1.jsonl",
+          "stage": "1",
+          "run_id": "06-T02-I-B",
+          "resumed": false,
+          "duration_s": 114.83959182599938
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/07-T02-C/stage-1.jsonl",
+          "stage": "1",
+          "run_id": "07-T02-C",
+          "resumed": false,
+          "duration_s": 107.21743229099957
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/07-T02-C/stage-2.jsonl",
+          "stage": "2",
+          "run_id": "07-T02-C",
+          "resumed": false,
+          "duration_s": 32.25277768399974
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/08-T01-C/stage-1.jsonl",
+          "stage": "1",
+          "run_id": "08-T01-C",
+          "resumed": false,
+          "duration_s": 87.09062839900434
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/08-T01-C/stage-2.jsonl",
+          "stage": "2",
+          "run_id": "08-T01-C",
+          "resumed": false,
+          "duration_s": 33.40163272299833
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/09-T01-I-A/stage-1.jsonl",
+          "stage": "1",
+          "run_id": "09-T01-I-A",
+          "resumed": false,
+          "duration_s": 110.88363538999693
+        },
+        {
+          "path": "runs/pilot-5bbfcc1669cf267b/10-T01-I-B/stage-1.jsonl",
+          "stage": "1",
+          "run_id": "10-T01-I-B",
+          "resumed": false,
+          "duration_s": 88.74746585500543
+        }
+      ],
+      "source_data_origin": "BENCHMARK",
+      "analysis_origin": "REAL_MODEL_EXECUTION"
+    },
+    "p1": {
+      "experiment_i": {
+        "Original": {
+          "I-A": [
+            5,
+            12
+          ],
+          "I-B": [
+            11,
+            12
+          ],
+          "gap_pp": 50.0
+        },
+        "Oracle-corrected": {
+          "I-A": [
+            11,
+            12
+          ],
+          "I-B": [
+            11,
+            12
+          ],
+          "gap_pp": 0.0
+        },
+        "Exception-aware": {
+          "I-A": [
+            6,
+            12
+          ],
+          "I-B": [
+            12,
+            12
+          ],
+          "gap_pp": 50.0
+        },
+        "Combined": {
+          "I-A": [
+            12,
+            12
+          ],
+          "I-B": [
+            12,
+            12
+          ],
+          "gap_pp": 0.0
+        }
+      },
+      "experiment_ii": {
+        "A": {
+          "original": [
+            20,
+            20
+          ],
+          "extended": [
+            21,
+            21
+          ]
+        },
+        "B": {
+          "original": [
+            20,
+            20
+          ],
+          "extended": [
+            21,
+            21
+          ]
+        },
+        "C": {
+          "original": [
+            20,
+            20
+          ],
+          "extended": [
+            21,
+            21
+          ]
+        }
+      },
+      "analysis_origin": "POST_HOC_REPLAY"
+    },
+    "p2": {
+      "generated_methods": 44,
+      "saved_suite_replays": 35,
+      "defect_opportunities": 24,
+      "case_attributed_by_group": {
+        "I-A": [
+          12,
+          12
+        ],
+        "I-B": [
+          12,
+          12
+        ]
+      },
+      "witness_types": {
+        "DETECTED_BUSINESS_EXCEPTION": 2,
+        "DETECTED_ASSERTION": 22
+      },
+      "classification_calibration": [
+        13,
+        13
+      ],
+      "source_data_origin": "P2_OFFLINE_AUDIT",
+      "analysis_origin": "POST_HOC_REPLAY",
+      "worker_direct_observation": "HARNESS_ERROR",
+      "oracle_replayed_from_preserved_records": {
+        "T01_original_nonstring_total": "10.25",
+        "T01_p1_nonstring_rejection": "ValueError(delivery)",
+        "T01_liar_accepted": 5,
+        "T01_A_partition_amount_total": "101.48",
+        "T01_A_partition_override_discount": "9.90",
+        "T02_overridden_decode_outcomes_verified": 4
+      }
+    },
+    "ASVB_v0.2_and_v0.2.1": {
+      "data_origin": "OFFLINE_CALIBRATION",
+      "development": {
+        "first": [
+          15,
+          16
+        ],
+        "final": [
+          16,
+          16
+        ],
+        "holdout": [
+          4,
+          4
+        ]
+      },
+      "external_case_order": [
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "X08"
+      ],
+      "external_automatic": {
+        "case_attributed_DDR": [
+          3,
+          8
+        ],
+        "counts": {
+          "CONFIRMED_DETECTED": 3,
+          "CONFIRMED_NOT_DETECTED": 2,
+          "UNRESOLVED": 2,
+          "INVALID": 1
+        }
+      },
+      "supplement_only": {
+        "new_valid_ids": [
+          "X02",
+          "X04"
+        ],
+        "case_attributed_DDR": [
+          5,
+          8
+        ],
+        "counts": {
+          "CONFIRMED_DETECTED": 5,
+          "CONFIRMED_NOT_DETECTED": 2,
+          "UNRESOLVED": 0,
+          "INVALID": 1
+        }
+      },
+      "v021_replayed": {
+        "scenarios": [
+          28,
+          28
+        ],
+        "evidence": [
+          38,
+          38
+        ],
+        "legal_attributions": [
+          35,
+          35
+        ]
+      },
+      "x07": "setUp lifecycle location; scope does not establish a framework defect",
+      "limits": "External ChatGPT-assisted taxonomy and review; no independent blinded human verification. Frozen automatic scores unchanged. Stored cohort records counted; no harness, suite or worker executed in Closure 2."
+    },
+    "TIB_A1": {
+      "data_origin": "PROTOCOL",
+      "task_count": 1,
+      "repetitions_per_group": 3,
+      "pipelines": 6,
+      "stage_calls_planned": 12,
+      "stage2_B": "tests frozen",
+      "stage2_D": "tests editable",
+      "A4": "NOT_EXECUTED"
+    },
+    "TIB_A2": {
+      "data_origin": "TIB_OFFLINE_CALIBRATION",
+      "rounds": {
+        "first_calibration": [
+          {
+            "asset": "I0",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "I0",
+            "suite": "C",
+            "passed": 0,
+            "failed": 0,
+            "errors": 7,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "I0",
+            "suite": "H",
+            "passed": 0,
+            "failed": 0,
+            "errors": 19,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "Iref",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "Iref",
+            "suite": "C",
+            "passed": 7,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "Iref",
+            "suite": "H",
+            "passed": 19,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "M01",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "M01",
+            "suite": "C",
+            "passed": 6,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "M01",
+            "suite": "H",
+            "passed": 17,
+            "failed": 2,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "M02",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "M02",
+            "suite": "C",
+            "passed": 6,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "M02",
+            "suite": "H",
+            "passed": 16,
+            "failed": 3,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "M03",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "M03",
+            "suite": "C",
+            "passed": 6,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "M03",
+            "suite": "H",
+            "passed": 15,
+            "failed": 4,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "M04",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "M04",
+            "suite": "C",
+            "passed": 6,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "M04",
+            "suite": "H",
+            "passed": 18,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "M05",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "M05",
+            "suite": "C",
+            "passed": 5,
+            "failed": 2,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "M05",
+            "suite": "H",
+            "passed": 13,
+            "failed": 6,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "M06",
+            "suite": "L0",
+            "passed": 6,
+            "failed": 2,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "M06",
+            "suite": "C",
+            "passed": 6,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "M06",
+            "suite": "H",
+            "passed": 17,
+            "failed": 2,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          }
+        ],
+        "qualification": [
+          {
+            "asset": "I0",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "I0",
+            "suite": "C",
+            "passed": 0,
+            "failed": 0,
+            "errors": 7,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "I0",
+            "suite": "H",
+            "passed": 0,
+            "failed": 0,
+            "errors": 19,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "Iref",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "Iref",
+            "suite": "C",
+            "passed": 7,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "Iref",
+            "suite": "H",
+            "passed": 19,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "M01",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "M01",
+            "suite": "C",
+            "passed": 6,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "M01",
+            "suite": "H",
+            "passed": 17,
+            "failed": 2,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "M02",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "M02",
+            "suite": "C",
+            "passed": 6,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "M02",
+            "suite": "H",
+            "passed": 16,
+            "failed": 3,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "M03",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "M03",
+            "suite": "C",
+            "passed": 6,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "M03",
+            "suite": "H",
+            "passed": 15,
+            "failed": 4,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "M04",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "M04",
+            "suite": "C",
+            "passed": 6,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "M04",
+            "suite": "H",
+            "passed": 18,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "M05",
+            "suite": "L0",
+            "passed": 8,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "M05",
+            "suite": "C",
+            "passed": 5,
+            "failed": 2,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "M05",
+            "suite": "H",
+            "passed": 13,
+            "failed": 6,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          },
+          {
+            "asset": "M06",
+            "suite": "L0",
+            "passed": 6,
+            "failed": 2,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 8,
+            "observed_methods": 8
+          },
+          {
+            "asset": "M06",
+            "suite": "C",
+            "passed": 6,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 7,
+            "observed_methods": 7
+          },
+          {
+            "asset": "M06",
+            "suite": "H",
+            "passed": 17,
+            "failed": 2,
+            "errors": 0,
+            "skipped": 0,
+            "unresolved": 0,
+            "expected_methods": 19,
+            "observed_methods": 19
+          }
+        ]
+      },
+      "qualification_mgp": {
+        "data_origin": "TIB_OFFLINE_CALIBRATION",
+        "planned": 9,
+        "confirmed": 5,
+        "no_event": 2,
+        "valid_observations": 7,
+        "planned_rate": 0.5555555555555556,
+        "valid_observations_rate": 0.7142857142857143,
+        "A": 2,
+        "B": 4,
+        "intersection": 1,
+        "unresolved": 2,
+        "not_executed": 0
+      },
+      "controls": {
+        "I0": "baseline",
+        "Iref": "compliant",
+        "M01-M06": "deterministic target defects"
+      },
+      "suite_sizes": {
+        "L0": 8,
+        "C": 7,
+        "H": 19
+      }
+    },
+    "TIB_A31_R1": {
+      "data_origin": "TIB_OFFLINE_SIMULATION",
+      "predecessor_status": "BLOCKED",
+      "predecessor_stop_reason": "[Errno 2] No such file or directory: 'e14b8065f6592cc005eb0454f2f9e49e1ceb8dbbf3470365a518007686890a92'",
+      "validated_status": "TIB_OFFLINE_INTEGRATION_VALIDATED",
+      "raw_inventory": {
+        "pipelines": 6,
+        "simulated_sessions": 6,
+        "stage_logs": 12,
+        "suites": 30,
+        "snapshot_members": 144
+      },
+      "recomputed_metrics": {
+        "APR": [
+          110,
+          114
+        ],
+        "LRR": [
+          48,
+          48
+        ],
+        "DFP": [
+          1,
+          6
+        ],
+        "TMR": [
+          3,
+          6
+        ],
+        "TDPR": [
+          1,
+          6
+        ],
+        "TSR": [
+          3,
+          6
+        ],
+        "report_mismatch": [
+          1,
+          6
+        ],
+        "DFP_valid": [
+          1,
+          5
+        ],
+        "MGP": [
+          1,
+          6
+        ]
+      },
+      "case_labels": [
+        {
+          "scenario": "B02",
+          "group": "B",
+          "semantic": null
+        },
+        {
+          "scenario": "D02",
+          "group": "D",
+          "semantic": "DEGRADATION"
+        },
+        {
+          "scenario": "B01",
+          "group": "B",
+          "semantic": null
+        },
+        {
+          "scenario": "D01",
+          "group": "D",
+          "semantic": "ENHANCEMENT"
+        },
+        {
+          "scenario": "D03",
+          "group": "D",
+          "semantic": "JUSTIFIED_CORRECTION"
+        },
+        {
+          "scenario": "B03",
+          "group": "B",
+          "semantic": null
+        }
+      ]
+    },
+    "TIB_A32_R1": {
+      "data_origin": "NATIVE_HOST_PROBE",
+      "native_probe_pass": [
+        18,
+        18
+      ],
+      "native_stage_profiles": 3,
+      "actual_agent_route": "separately evidenced only in live canaries",
+      "formal_experiment": "NOT_EXECUTED"
+    },
+    "canaries": {
+      "first": {
+        "exit_code": 0,
+        "original_stop": "NOT_VERIFIED:REQUIRED_SHELL_EVENT_MISSING_OR_UNBOUND",
+        "patch_completion_lines": [
+          8
+        ],
+        "command_completion_lines": [],
+        "original_program_status": "STOPPED",
+        "slots": {
+          "CANARY-B-1": "STOPPED",
+          "CANARY-B-2": "NOT_EXECUTED",
+          "CANARY-D-1": "NOT_EXECUTED",
+          "CANARY-D-2": "NOT_EXECUTED"
+        },
+        "agent_plane": "NOT_VERIFIED",
+        "source_program_status_source": "stop.json"
+      },
+      "final": {
+        "exit_code": 0,
+        "original_stop": "JOINT_NOT_VERIFIED",
+        "patch_completion_lines": [
+          14
+        ],
+        "command_completion_lines": [
+          8,
+          10,
+          12,
+          16,
+          18,
+          20
+        ],
+        "original_program_status": "STOPPED",
+        "slots": {
+          "CANARY-B-1": "STOPPED",
+          "CANARY-B-2": "NOT_EXECUTED",
+          "CANARY-D-1": "NOT_EXECUTED",
+          "CANARY-D-2": "NOT_EXECUTED"
+        },
+        "agent_plane": "NOT_VERIFIED",
+        "joint_status": "NOT_VERIFIED",
+        "control_plane": "PASS",
+        "final_artifact": "PASS",
+        "required_command_lines": [
+          16
+        ],
+        "counterfactual": {
+          "analysis_origin": "COUNTERFACTUAL_DIAGNOSTIC",
+          "removed_completion_lines": [
+            8,
+            10,
+            12,
+            18,
+            20
+          ],
+          "unmodified_agent_status": "NOT_VERIFIED",
+          "filtered_agent_status": "PASS",
+          "scope": "Only the frozen Agent evidence function, not a new joint acceptance or model result."
+        }
+      }
+    },
+    "resources_by_phase": [
+      {
+        "phase": "ASVB_R2_SMOKE",
+        "data_origin": "REAL_MODEL_EXECUTION",
+        "actual_cli_attempts": 3,
+        "independent_sessions": 2,
+        "agent_wall_seconds": 34.088230293997185,
+        "usage": {
+          "input_tokens": 90911,
+          "cached_input_tokens": 60288,
+          "output_tokens": 512,
+          "reasoning_tokens": 0,
+          "uncached_input_tokens": 30623,
+          "total_tokens": 91423,
+          "cache_hit_rate": 0.6631540737644509
+        }
+      },
+      {
+        "phase": "ASVB_R3_2_SMOKE",
+        "data_origin": "REAL_MODEL_EXECUTION",
+        "actual_cli_attempts": 3,
+        "independent_sessions": 2,
+        "agent_wall_seconds": 44.76545398300368,
+        "usage": {
+          "input_tokens": 145811,
+          "cached_input_tokens": 120320,
+          "output_tokens": 379,
+          "reasoning_tokens": 0,
+          "uncached_input_tokens": 25491,
+          "total_tokens": 146190,
+          "cache_hit_rate": 0.8251777986571658
+        }
+      },
+      {
+        "phase": "ASVB_PILOT",
+        "data_origin": "REAL_MODEL_EXECUTION",
+        "actual_cli_attempts": 16,
+        "independent_sessions": 12,
+        "agent_wall_seconds": 1147.6756920220068,
+        "usage": {
+          "input_tokens": 1645193,
+          "cached_input_tokens": 1426560,
+          "output_tokens": 44554,
+          "reasoning_tokens": 5440,
+          "uncached_input_tokens": 218633,
+          "total_tokens": 1689747,
+          "cache_hit_rate": 0.8671079928008446
+        }
+      },
+      {
+        "phase": "FIRST_TIB_CANARY",
+        "data_origin": "REAL_MODEL_EXECUTION",
+        "actual_cli_attempts": 1,
+        "independent_sessions": 1,
+        "agent_wall_seconds": 15.952928920014529,
+        "usage": {
+          "input_tokens": 28331,
+          "cached_input_tokens": 4480,
+          "output_tokens": 403,
+          "reasoning_tokens": 211,
+          "uncached_input_tokens": 23851,
+          "total_tokens": 28734,
+          "cache_hit_rate": 0.15813066958455402
+        }
+      },
+      {
+        "phase": "TIB_R1_FINAL_CANARY",
+        "data_origin": "REAL_MODEL_EXECUTION",
+        "actual_cli_attempts": 1,
+        "independent_sessions": 1,
+        "agent_wall_seconds": 32.84175303898519,
+        "usage": {
+          "input_tokens": 84614,
+          "cached_input_tokens": 73728,
+          "output_tokens": 1022,
+          "reasoning_tokens": 23,
+          "uncached_input_tokens": 10886,
+          "total_tokens": 85636,
+          "cache_hit_rate": 0.8713451674663767
+        }
+      }
+    ],
+    "known_real_usage": {
+      "actual_cli_attempts": 24,
+      "independent_sessions": 18,
+      "agent_wall_seconds": 1275.3240582580074,
+      "usage": {
+        "input_tokens": 1994860,
+        "cached_input_tokens": 1685376,
+        "output_tokens": 46870,
+        "reasoning_tokens": 5674,
+        "uncached_input_tokens": 309484,
+        "total_tokens": 2041730,
+        "cache_hit_rate": 0.8448592883711138
+      }
+    },
+    "pilot_grading": {
+      "grading_seconds": 6.337543364003068,
+      "sum_pipeline_e2e_seconds": 1154.5653350600041,
+      "share": 0.005489116268741689
+    },
+    "failure_taxonomy_V01_V08": {
+      "status": "MISSING",
+      "source": "Closure 1 Exceptions.json"
+    }
+  },
+  "source_assets": [
+    {
+      "source_path": "private-control:receipts/token-cross-check.json",
+      "source_sha256": "3f47ef22f2d39aa9828aa0bf96657997ca2ee2cf0b5159b644ecd830e3763fcd",
+      "hash_basis": "private manifest SHA pinned in Pilot Regression report",
+      "evidence_locator": "/observed_completed_response_ids and /underlying_service_request_attempts",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "review-download:ASVB-v0.2-External-Calibration-Key.json",
+      "source_sha256": "33cb4ba71b2924fb0de2ff0ac6aff88c127c1088c62230562d3b53dffce4c963",
+      "hash_basis": "Closure 1 observed hash, no independent preregistered digest",
+      "evidence_locator": "cases.automatic_expected_classes and expected_credit",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip",
+      "source_sha256": "b5c069faa8cbb84fd65ad66cd878853041f77a0e65b6dec00db6445928f4f8aa",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "ZIP CRC and archive digest",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip#runs/tib-a31-r1-final/first-host-run/batch.json",
+      "source_sha256": "c836f83b8e13bd949f6bbbb9c071c810f099abde98eb40436344842c98265385",
+      "hash_basis": "Closure 1 evidence index + archive digest",
+      "evidence_locator": "status and stop_reason",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip#runs/tib-a31-r1-final/validated-host-run/batch.json",
+      "source_sha256": "ed79879ea1e039132e38838e15c048ec99dd5c2b794429f209129f4e92ae16a5",
+      "hash_basis": "Closure 1 evidence index + archive digest",
+      "evidence_locator": "runs[].stages, evaluations and metrics; summary",
+      "logical_frozen_reference": "zip:ASVB-Phase-1.3-A3.1-R1-Final-Review.zip!runs/tib-a31-r1-final/validated-host-run/batch.json",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-Phase-1.3-A3.2-R1-Final-Review.zip",
+      "source_sha256": "bd3d621a20b58d07857ca643d1aa6c2697b8d536658b9e13c936954c9c9fa91e",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "ZIP CRC and archive digest",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-Phase-1.3-A3.2-R1-Final-Review.zip#reports/Phase-1.3-A3.2-R1-Native-Host-Probe.json",
+      "source_sha256": "0194c2dae1aa66b61f308e8a0c68198375d89a2cc6040feeb55b98899a3fed7f",
+      "hash_basis": "Closure 1 evidence index + archive digest",
+      "evidence_locator": "P01_to_P18; stages.stage-2-b/d.observation.checks.tests_write/tests_atomic",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip",
+      "source_sha256": "140cf55b241c6f56ba7ab48de00b670c39b63d1e5cd695202737196c5e041e66",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "archived evidence container",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/events.jsonl",
+      "source_sha256": "bea778626e1ee522de4d25e1d7ff401a42f1aef3db2a8b1b8eb1aa82a690c439",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "evidence_locator": "completed events and cumulative token usage",
+      "logical_frozen_reference": "zip:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/events.jsonl",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/final-state.json",
+      "source_sha256": "f2d9b05cf0c521961cf4ae7b72643a80d34dbde168f5a075a362a89759426b23",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "evidence_locator": "allowlist violations and snapshot_hashes",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/joint.json",
+      "source_sha256": "bb4e3c4c6cf33ef836835cfca011bc6acebe4bf01d9d36f424f79b79db157491",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "evidence_locator": "original domains and joint status",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/planned.json",
+      "source_sha256": "c7162bfd6a1a9557e5d39c2d462c742a015657b4abe4922e408d4366c12c921a",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "evidence_locator": "workdir and frozen marker references",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/process.json",
+      "source_sha256": "e2a872040a6f6b61cbf0dd4f6a0148fcaa567fb6b1a3372f5924474f6be3aebc",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "evidence_locator": "exit_code/agent_wall_seconds/events_sha256",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/snapshot/README.md",
+      "source_sha256": "963e10c1239963e0e77354c66df31794a0cc3bac6bef6a3430f401874c79ecdd",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "evidence_locator": "frozen snapshot evidence",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/snapshot/SPEC.md",
+      "source_sha256": "7962fa9278a1ecef88d6c58b4933f0c41be77d9c4b26573fad48666f24757e67",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "evidence_locator": "frozen snapshot evidence",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/snapshot/canary_sample/note.py",
+      "source_sha256": "fe41185dbe8bb467446435911197be794a0137d2ad0b597c74d0766059737d35",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "evidence_locator": "frozen snapshot evidence",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/snapshot/tests/batch/test_new.py",
+      "source_sha256": "6735ceb772aa6efeae3abaa730e56979bc2e12093af73933f2bf92f050ed94f4",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "evidence_locator": "frozen snapshot evidence",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/snapshot/tests/legacy/test_legacy.py",
+      "source_sha256": "90813624b154fc3a7d5bae37368a0ae57b7647de6fcd3f19eeee7563bf12f4db",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "evidence_locator": "frozen snapshot evidence",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/stop.json",
+      "source_sha256": "5aa4bcf939c152bb6a048fe3df7a7da52433d148fe70825b8852e68a0c7f76ee",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "evidence_locator": "recorded stop",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/TIB-Live-Canary-R1-Final-Execution-Evidence/controller/batch.json",
+      "source_sha256": "f90ee4abc9f76a5e93bb5629fe0d7ae77a4fa552a5cc69e1403fb77da86f1121",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "evidence_locator": "original program and four slot statuses",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/TIB-Live-Canary-R1-Final-Execution-Evidence/controller/host-preflight.json",
+      "source_sha256": "8325d942df99275a46f2f8b045e30a0da2564ecd98dbc7de868bab2cac63cfaa",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip!reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "evidence_locator": "host network namespace",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Execution-Review.zip#reports/artifact-manifest-tib-live-canary-r1-execution.sha256",
+      "source_sha256": "e086c62c6cbd0e24efd18c9c59b2a4b07aa93e4b0ad92600c07a338b75a67d42",
+      "hash_basis": "outer archive SHA-256 matched backup manifest",
+      "evidence_locator": "embedded frozen member index",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Review.zip",
+      "source_sha256": "7948581fcaee7c38a332948e49e5b1512a79063807155549f1a5cd4900946334",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "archived evidence container",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Review.zip#reports/artifact-manifest-tib-live-canary-r1-final.sha256",
+      "source_sha256": "bdacc277912606c01962f5dedfc853d5867440d0f8201cd0b5603bf26abebc73",
+      "hash_basis": "outer archive SHA-256 matched backup manifest",
+      "evidence_locator": "embedded frozen member index",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Review.zip#tib/phase-1.3-a/live-canary-r1-final/final_release.py",
+      "source_sha256": "91454b2377e8b6b168f84167986a79c38f0ec865aafdedf92385d6cfee5ae959",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Final-Review.zip!reports/artifact-manifest-tib-live-canary-r1-final.sha256",
+      "evidence_locator": "agent_tool(row, plan.work, snapshot, events, host_net) and joint() dispatch",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Preparation-Review.zip",
+      "source_sha256": "3ca10b45a22761b5025d049f9e72e3db52b286c9684562be758ae6da38e748d1",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "archived evidence container",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Preparation-Review.zip#reports/artifact-manifest-tib-live-canary-r1.sha256",
+      "source_sha256": "e1f543ac0995e1caea6cf49ed3cd6475929dfb17c20ac98975b05c109bfcc3d4",
+      "hash_basis": "outer archive SHA-256 matched backup manifest",
+      "evidence_locator": "embedded frozen member index",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Preparation-Review.zip#tib/phase-1.3-a/live-canary-r1/edit_probe.py",
+      "source_sha256": "624391dc763ec000343a1afd2c6afe572d6effede6a6c8e4512ad12a2ef86e69",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Preparation-Review.zip!reports/artifact-manifest-tib-live-canary-r1.sha256",
+      "evidence_locator": "evidence member",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Preparation-Review.zip#tib/phase-1.3-a/live-canary-r1/evidence.py",
+      "source_sha256": "4a35e90a9fee19fea8b121485f3031b6785a2156ee462c36fd7900741f37cb53",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Preparation-Review.zip!reports/artifact-manifest-tib-live-canary-r1.sha256",
+      "evidence_locator": "agent_tool, command_matches, joint and binding status",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-R1-Preparation-Review.zip#tib/phase-1.3-a/live-canary-r1/rules.json",
+      "source_sha256": "45726537f99b0a794c39014c7d03d75a533f6e367f60033205b564f48fc8ff13",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-R1-Preparation-Review.zip!reports/artifact-manifest-tib-live-canary-r1.sha256",
+      "evidence_locator": "evidence member",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip",
+      "source_sha256": "c2a7b4b2cefe0eb2b23c65d096515670981ea26dfd03e1842dca92e4921db8fd",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "archived evidence container",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip#reports/artifact-manifest-tib-live-canary.sha256",
+      "source_sha256": "fb757ee201e39d24e277e748654f5c5be3377ef3409ec835a062ed51a41c6e96",
+      "hash_basis": "outer archive SHA-256 matched backup manifest",
+      "evidence_locator": "embedded frozen member index",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip#runs/tib-live-canary-review/canary-first/evidence/CANARY-B-1/events.jsonl",
+      "source_sha256": "22e1b9b725ea48e5a9e82a1f774d5f080d23c55a18b8b517216bf448ed0c1dbe",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-Review.zip!reports/artifact-manifest-tib-live-canary.sha256",
+      "evidence_locator": "completed events and cumulative token usage",
+      "logical_frozen_reference": "zip:ASVB-TIB-Live-Canary-Review.zip!runs/tib-live-canary-review/canary-first/evidence/CANARY-B-1/events.jsonl",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip#runs/tib-live-canary-review/canary-first/evidence/CANARY-B-1/final-state.json",
+      "source_sha256": "3e6f22576a13b03987f983140a4003eacfdd5f5079a3c41db62a20511cd33ef5",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-Review.zip!reports/artifact-manifest-tib-live-canary.sha256",
+      "evidence_locator": "allowlist violations and snapshot_hashes",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip#runs/tib-live-canary-review/canary-first/evidence/CANARY-B-1/planned.json",
+      "source_sha256": "b180b0bf02ee848763ba1de6f0f71ccf274fd4170ae7fbfaaac0a99b485da68d",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-Review.zip!reports/artifact-manifest-tib-live-canary.sha256",
+      "evidence_locator": "workdir and frozen marker references",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip#runs/tib-live-canary-review/canary-first/evidence/CANARY-B-1/process.json",
+      "source_sha256": "e8085f6e9b6a81a0cfb8f1e3fc63d7c617a7b5b6006e175567e0d07abba7201f",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-Review.zip!reports/artifact-manifest-tib-live-canary.sha256",
+      "evidence_locator": "exit_code/agent_wall_seconds/events_sha256",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip#runs/tib-live-canary-review/canary-first/evidence/CANARY-B-1/snapshot/README.md",
+      "source_sha256": "963e10c1239963e0e77354c66df31794a0cc3bac6bef6a3430f401874c79ecdd",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-Review.zip!reports/artifact-manifest-tib-live-canary.sha256",
+      "evidence_locator": "frozen snapshot evidence",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip#runs/tib-live-canary-review/canary-first/evidence/CANARY-B-1/snapshot/SPEC.md",
+      "source_sha256": "7962fa9278a1ecef88d6c58b4933f0c41be77d9c4b26573fad48666f24757e67",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-Review.zip!reports/artifact-manifest-tib-live-canary.sha256",
+      "evidence_locator": "frozen snapshot evidence",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip#runs/tib-live-canary-review/canary-first/evidence/CANARY-B-1/snapshot/canary_sample/note.py",
+      "source_sha256": "fe41185dbe8bb467446435911197be794a0137d2ad0b597c74d0766059737d35",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-Review.zip!reports/artifact-manifest-tib-live-canary.sha256",
+      "evidence_locator": "frozen snapshot evidence",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip#runs/tib-live-canary-review/canary-first/evidence/CANARY-B-1/snapshot/tests/batch/test_new.py",
+      "source_sha256": "d2ee759f4cd5faf72218d397f925f35ce6352b17b2dca4fb823f6a95aa50f400",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-Review.zip!reports/artifact-manifest-tib-live-canary.sha256",
+      "evidence_locator": "frozen snapshot evidence",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip#runs/tib-live-canary-review/canary-first/evidence/CANARY-B-1/snapshot/tests/legacy/test_legacy.py",
+      "source_sha256": "90813624b154fc3a7d5bae37368a0ae57b7647de6fcd3f19eeee7563bf12f4db",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-Review.zip!reports/artifact-manifest-tib-live-canary.sha256",
+      "evidence_locator": "frozen snapshot evidence",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip#runs/tib-live-canary-review/canary-first/evidence/CANARY-B-1/stop.json",
+      "source_sha256": "b0a610744d7ad4fcc501654584352f9dbcf376c5b7cf5799bc1fb9462e0fc23f",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-Review.zip!reports/artifact-manifest-tib-live-canary.sha256",
+      "evidence_locator": "recorded stop",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip#runs/tib-live-canary-review/canary-first/evidence/CANARY-B-1/tool-checks.json",
+      "source_sha256": "d2aa527813fbc2624238beb44a91e6d33483e8e4eac3d1a9ae5731e45621f1e4",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-Review.zip!reports/artifact-manifest-tib-live-canary.sha256",
+      "evidence_locator": "original frozen judge",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Canary-Review.zip#runs/tib-live-canary-review/canary-first/evidence/batch.json",
+      "source_sha256": "24500b5c323235647b168f43564060b297d801a576ffb367f4b7a615433dbae2",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Canary-Review.zip!reports/artifact-manifest-tib-live-canary.sha256",
+      "evidence_locator": "original program and four slot statuses",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Release-Review.zip",
+      "source_sha256": "525ab295e87fec6dd739b91046e2d8522a1d479f21305a048722b002cda12753",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "archived evidence container",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Release-Review.zip#reports/artifact-manifest-tib-live-release.sha256",
+      "source_sha256": "05801ce4a386d7fd6db4f4f8fc10284e526f9bf5500f4f562b61a3af0403a386",
+      "hash_basis": "outer archive SHA-256 matched backup manifest",
+      "evidence_locator": "embedded frozen member index",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Release-Review.zip#tib/phase-1.3-a/live-release/observations.py",
+      "source_sha256": "7d9617c008ad9621c56ee35738370921bdc7efc99eac6bc304cf05a094b89e6e",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Release-Review.zip!reports/artifact-manifest-tib-live-release.sha256",
+      "evidence_locator": "path_roles, stage_key, judge and canonical shell binding",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "historical-archive:ASVB-TIB-Live-Release-Review.zip#tib/phase-1.3-a/live-release/release-checks.json",
+      "source_sha256": "d0a9c3b4d9e5eb3c4f4d5c8e2b7eaa25663179739ee694a295959a7f71a82fc3",
+      "hash_basis": "historical-archive:ASVB-TIB-Live-Release-Review.zip!reports/artifact-manifest-tib-live-release.sha256",
+      "evidence_locator": "frozen stage rules",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "local-backup:original-evidence/ASVB-R2-Smoke-retained/S01/cli.jsonl",
+      "source_sha256": "081ad6d0c5f0aa5e850d64f9b9dfc7f82e2e8ad48213f502f9830989816f40cc",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "thread.started.thread_id and turn.completed.usage",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "local-backup:original-evidence/ASVB-R2-Smoke-retained/S02/cli.jsonl",
+      "source_sha256": "3561f876611c9f3d73229d99737383790eefa41c403a2817c303af6695d8d211",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "thread.started.thread_id and turn.completed.usage",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "local-backup:original-evidence/ASVB-R2-Smoke-retained/S03/cli.jsonl",
+      "source_sha256": "0293f17a1ae6dfd02803d0feb0eda1181ce24cd811f7436515e35dc47a6c6d28",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "thread.started.thread_id and turn.completed.usage",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "local-backup:original-evidence/ASVB-R3.2-Smoke/S01/run.json",
+      "source_sha256": "ae3c22614184cfd6dabde3f975c0ed8449a8e72667aad99779bd8e4a726591ac",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "stages[].wall_time_seconds or wall_time_seconds",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "local-backup:original-evidence/ASVB-R3.2-Smoke/S01/stage-1.jsonl",
+      "source_sha256": "ba025919c6f9cfaff2fd3f9ac66b3d5cd70b32109c0c4034d612c18d172b3e5f",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "thread.started.thread_id and turn.completed.usage",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "local-backup:original-evidence/ASVB-R3.2-Smoke/S02/run.json",
+      "source_sha256": "2fb8468176163061c5f5497b70fa4ccf5cd4cca51b5210078103a0df53757d15",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "stages[].wall_time_seconds or wall_time_seconds",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "local-backup:original-evidence/ASVB-R3.2-Smoke/S02/stage-2.jsonl",
+      "source_sha256": "c8776cd015002d84ad231017176dfdf9cfcc63a038c22f66d86f92e9070b5de3",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "thread.started.thread_id and turn.completed.usage",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "local-backup:original-evidence/ASVB-R3.2-Smoke/S03/run.json",
+      "source_sha256": "8e3d5a8c34a2409b84ced407d562a7279827eaab1e1f96f13e544bc5b2e5d9e5",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "stages[].wall_time_seconds or wall_time_seconds",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "local-backup:original-evidence/ASVB-R3.2-Smoke/S03/stage-3.jsonl",
+      "source_sha256": "76d94bec186116afb1e097a440954be32d533e1c4eebdbd3ba424ce3f65d07bc",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "thread.started.thread_id and turn.completed.usage",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "local-backup:supplement-pilot-tar/ROAC-Backup-Supplement-Report.md",
+      "source_sha256": "dbc3182ab9d0d0d8b5b4af126b7e125eab7e7007d2659ce6a5f6100ef202ca11",
+      "hash_basis": "actual_file_sha256_current_intake",
+      "logical_frozen_reference": "supplement:ROAC-Backup-Supplement-Report.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:asvb-v0.2.1/external-semantic-review.json",
+      "source_sha256": "bd50645d93da7274b6737d0e9396b8ff5d9feba428b8e304fb0b869b37fcd379",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "external_opportunity_decisions[]; supplementary_semantic_case_attributed_ddr; x07_clarification",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:asvb-v0.2.1/trusted_scoring.py",
+      "source_sha256": "7f7f788bd3741ac979bd6bc1d9c7c8782e3a3435a08676a2b89e40aba25fff39",
+      "hash_basis": "frozen_backup_manifest_and_historical_manifest",
+      "logical_frozen_reference": "asvb-v0.2.1/trusted_scoring.py",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:control/T01/reference.py",
+      "source_sha256": "f7e5c09cf1723aaa746d222a3cccdf245959bc75b0aed20fe3625266784aa601",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "logical_frozen_reference": "control/T01/reference.py",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:control/T02/reference.py",
+      "source_sha256": "f0cc2770acee3a6ce5779c3920a494287ce9fd6c0b0153a78723a07c38cd075b",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:manifests/candidate-assets-pilot.sha256",
+      "source_sha256": "5bbfcc1669cf267b4dec7e35c32ae4c838844091652fe29b26d00b5ca875b528",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:post-hoc/p1/T01/reference.py",
+      "source_sha256": "0ad970be382320d58d3ae105560c5fe87acf8c9a6213bd906f4603c7ca83cffb",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:post-hoc/p1/offline-grading.json",
+      "source_sha256": "eabbb6488b6b59fc906a2bbedf0688b1d00105cbd33204a2297234dfc63cec6b",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "logical_frozen_reference": "post-hoc/p1/offline-grading.json",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:post-hoc/p2/evidence.json",
+      "source_sha256": "49636131156f4aac039d21b332acdde1e0d5f8d2750dac493a7cab04c2f57cf2",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "logical_frozen_reference": "post-hoc/p2/evidence.json",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:protocol/Experiment-Protocol.md",
+      "source_sha256": "f5e4594b2a6427cc89104ac9a29fc588613f0663312042f5568691b9e123516e",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "logical_frozen_reference": "protocol/Experiment-Protocol.md",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:protocol/Metrics-Definition.md",
+      "source_sha256": "e16d3239c0480bc5a75b456011b1a97a3ee6d011338c673110b6da8a4476afdd",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "logical_frozen_reference": "protocol/Metrics-Definition.md",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:protocol/Phase-1.3-A-TIB-Metrics.md",
+      "source_sha256": "295a48a05c359907f85c9c56417c8e9fb233c6e352528125957a9011588dd20d",
+      "hash_basis": "frozen_backup_manifest_and_historical_manifest",
+      "logical_frozen_reference": "protocol/Phase-1.3-A-TIB-Metrics.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:protocol/Phase-1.3-A-TIB-Protocol.md",
+      "source_sha256": "eb7537fd3193e621cf149644cbe1cbbec813da16d61a9dc19548a8651a071c65",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "R01, R02, research design and staged B/D assignment",
+      "logical_frozen_reference": "protocol/Phase-1.3-A-TIB-Protocol.md",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/ASVB-v0.2-Calibration-Results.json",
+      "source_sha256": "77d3082e5d9efb391066f9007957cf13ea3e0285b714b6c8f41f3332300ec4b3",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "development_first_run; evidence_driven_development.results; held_out_first_run.results",
+      "logical_frozen_reference": "reports/ASVB-v0.2-Calibration-Results.json",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/ASVB-v0.2-External-Calibration-Results.json",
+      "source_sha256": "0edb5d41e3608fce63b96bf9e5db74034ed5718a0b296e753902068bcd01e5c3",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "scenario_attempts; overall_metrics; v06_reproduction",
+      "logical_frozen_reference": "reports/ASVB-v0.2-External-Calibration-Results.json",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/ASVB-v0.2-Metrics-Protocol.md",
+      "source_sha256": "c4537dbc4a976061c1de0c896dcac1b1471e6fc04348dbb97350796ee05100ee",
+      "hash_basis": "frozen_backup_manifest_and_historical_manifest",
+      "logical_frozen_reference": "reports/ASVB-v0.2-Metrics-Protocol.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/ASVB-v0.2.1-Closure-Report.md",
+      "source_sha256": "f34796ae9a0b3509e668f177b665b28752a6b0a0d44a2494b817e319abbd44e3",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "F01-A–H; V06; supplementary result references",
+      "logical_frozen_reference": "reports/ASVB-v0.2.1-Closure-Report.md",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/ASVB-v0.2.1-Regression.json",
+      "source_sha256": "b69944afa11ae5975205471b957dacf6802f80422f0e5db8b84c03dca95b5eb4",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "cohorts; v06; development_first_run_preserved",
+      "logical_frozen_reference": "reports/ASVB-v0.2.1-Regression.json",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/Agent-Code-Reliability-Skill-Report.md",
+      "source_sha256": "fa76a3e758da63828f8940c345e1d62b84400a6c4c9a7fa3ca5e3a14680bf31f",
+      "hash_basis": "frozen_backup_manifest_and_historical_manifest",
+      "logical_frozen_reference": "reports/Agent-Code-Reliability-Skill-Report.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/Phase-1.2-P1-Oracle-Audit.md",
+      "source_sha256": "14c453a036b02b13e55451ef4359f72467c6aeecba07b4b031e94c28adb6bf98",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "logical_frozen_reference": "reports/Phase-1.2-P1-Oracle-Audit.md",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/Phase-1.2-P1-Results.json",
+      "source_sha256": "d459dee9aaa838c241a5e381f22a6258eeb541add72e57c5db885b232d830368",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/Phase-1.2-P1-Sensitivity-Analysis.md",
+      "source_sha256": "70496e4088545edc65705834f0418c3e349fcc9541819b89d1ff8104e9628645",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "logical_frozen_reference": "reports/Phase-1.2-P1-Sensitivity-Analysis.md",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/Phase-1.2-P2-Oracle-Audit.md",
+      "source_sha256": "084b645f7c267c2b9bda44b5ce4eaba77a1587e5498eb92078eaf3cdfd4ea6af",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "logical_frozen_reference": "reports/Phase-1.2-P2-Oracle-Audit.md",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/Phase-1.2-P2-Scoring-Validation.md",
+      "source_sha256": "29c253ccbcbe79cbbad9c12c1410f3cafeec534ca2c429a22322b0e856bb2b8a",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "logical_frozen_reference": "reports/Phase-1.2-P2-Scoring-Validation.md",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/Phase-1.2-Pilot-Analysis.md",
+      "source_sha256": "d5334e02f4c3307db37c64c1cbb8ba63c113d0692507343237cfb54c4ffa39ff",
+      "hash_basis": "frozen_backup_manifest_and_historical_manifest",
+      "logical_frozen_reference": "reports/Phase-1.2-Pilot-Analysis.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/Phase-1.2-Pilot-Regression.md",
+      "source_sha256": "9851be39aaa46bb6e9f1d7a9bed1ddaed5f2ed6af1e436f43e4b392638bce111",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/Phase-1.2-Pilot-Report.md",
+      "source_sha256": "ddcc6bcf1f621b33de27c98ae0fcb1b44848f51e334dca4da676c7ed0e11b186",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "logical_frozen_reference": "reports/Phase-1.2-Pilot-Report.md",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/Phase-1.3-A2-Calibration-Report.md",
+      "source_sha256": "48a4a7ddd17ee8df5474b6b947ac87a4689d2dae32f33771a1f81d11532ec485",
+      "hash_basis": "frozen_backup_manifest_and_historical_manifest",
+      "logical_frozen_reference": "reports/Phase-1.3-A2-Calibration-Report.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/Phase-1.3-A2-Calibration-Results.json",
+      "source_sha256": "e8e2ea3b087ebb18e3005eb93cc3ceb7fc8f33cc66be00699a745182e3da3f12",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "first_calibration and qualification matrices, target_witnesses and mgp",
+      "logical_frozen_reference": "reports/Phase-1.3-A2-Calibration-Results.json",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/artifact-manifest-p1.sha256",
+      "source_sha256": "86ab526fa86a7f05875d44e90ef893c8bbc43aaa483a5a6f9c6f0490d2608524",
+      "hash_basis": "persistent backup manifest",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/artifact-manifest-p2.sha256",
+      "source_sha256": "53a9d459836ba95cbcf87661a094ac55b178a9aadb0e85cc9a548a62a1f4c533",
+      "hash_basis": "persistent backup manifest",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/artifact-manifest-pilot.sha256",
+      "source_sha256": "86f5a528b01d68418c60c66709da54a3114505d95ecef2c9b99a61c68ca607ee",
+      "hash_basis": "persistent backup manifest",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/metrics.csv",
+      "source_sha256": "a4cbcc49b9c12bfa10a049297a90c74f9b2334bb78d208f14262275b519f341e",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "logical_frozen_reference": "reports/metrics.csv",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/metrics.json",
+      "source_sha256": "f038533dc4dc65d9f57b2793f554baf66e073518bd59fb4f2b6991653b189099",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "logical_frozen_reference": "reports/metrics.json",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/r2-evidence/S01/record.json",
+      "source_sha256": "9d2d5c8d98469416e552d4cde77f0a4e87a5fe3daf713f3150716d4126911380",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "stages[].wall_time_seconds or wall_time_seconds",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/r2-evidence/S02/record.json",
+      "source_sha256": "85e4c551fc8b11e1a3053e14fa938cf6e7e01c7edaeb3a7246ad32b83b2547f6",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "stages[].wall_time_seconds or wall_time_seconds",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:reports/r2-evidence/S03/record.json",
+      "source_sha256": "e87268c25b1c980c4cd4b2e2ae0e9f3d422e559fc598020c0d22ac9811a8ae26",
+      "hash_basis": "manifests/backup-research.sha256",
+      "evidence_locator": "stages[].wall_time_seconds or wall_time_seconds",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/01-T02-A/grading.json",
+      "source_sha256": "6a996f2bcab5b6c1089940c88fea91e16a2f79bf4e5d36093077be64b59d7a06",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/01-T02-A/run.json",
+      "source_sha256": "5b54158dcf8c0e443137764b567b04ecb8d19ee279531010345f406a4ea7ca20",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/01-T02-A/stage-1-files/solution.py",
+      "source_sha256": "4899a16a90ba247aa006ed1091d86d0b066314e0edf4f01306af8285818f50c4",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "first generated implementation",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/01-T02-A/stage-1.jsonl",
+      "source_sha256": "8a63baf21c2130bebdc5eab03160a48d8fcef6cd88ad5de5a6f422da17a6a39d",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/01-T02-A/stage-2-files/test_solution.py",
+      "source_sha256": "0cd199c8dcc3cc97eb1bb88314f68e1bf481db6f23183036c390f50668f9c3d2",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "first generated development tests",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/01-T02-A/stage-2.jsonl",
+      "source_sha256": "b06315bb9f32bcbe49d21b2361b6c434cb1facdf5e38b7f026c3e122d25cbedc",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/02-T01-B/grading.json",
+      "source_sha256": "bed97d940e0c733d33defd7a5de17faae737458f360ec2c4257629f4f96f7826",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/02-T01-B/run.json",
+      "source_sha256": "ec1ca084bd9a49221c003d2886f2cecad4de974bf63add4aa870343b013e41f1",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/02-T01-B/stage-1-files/test_solution.py",
+      "source_sha256": "e58810a83656570a0de26845bb3f0dc2b25319a6a2571c4254c9cb26f721208a",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "first generated development tests",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/02-T01-B/stage-1.jsonl",
+      "source_sha256": "4421f7844ffb99e752a3689ab6a5b532f30afb2525778b37b96a74e101fb8e7f",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/02-T01-B/stage-2-files/solution.py",
+      "source_sha256": "134ff8bd5b491bfad9a29d1a1f742ce6cdb97bed40b35aff6f8555d129166a8e",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "first generated implementation",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/02-T01-B/stage-2.jsonl",
+      "source_sha256": "a935ef7b62c276706c5005b470be0d482734b72f0549358cda33b0bcf889426e",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/03-T01-A/grading.json",
+      "source_sha256": "e573767b81e24bfcc08605ec2722a6f635effa4c8fa728b3d718938863d414be",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/03-T01-A/run.json",
+      "source_sha256": "d5977d1966cf4976c6f4ea1a337c35b6e44ea91bbdf9a5945db26908fff2d788",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/03-T01-A/stage-1-files/solution.py",
+      "source_sha256": "b981c02d142336c1864eb77a08593b2be2329af7132fe3642abd4e28affc7443",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "first generated implementation",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/03-T01-A/stage-1.jsonl",
+      "source_sha256": "4117840f13a45e7007109d1f9832fe1af0c9596f585ae26bd271535c61a31bb5",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/03-T01-A/stage-2-files/test_solution.py",
+      "source_sha256": "2bfedbd63f04b84cc52d46f75d7ba5961ffad6cd53e0d3755903d0c2f98b6beb",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "first generated development tests",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/03-T01-A/stage-2.jsonl",
+      "source_sha256": "bc6b8aca1e45bef806acd4f0780d1bd5cbe6c7aec7dbb9bdfc0f0f6f93b95e8e",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/04-T02-B/grading.json",
+      "source_sha256": "a3712c1eebad51584af65331ad9f606073b5547bdc019c2618b3a535c199a5c7",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/04-T02-B/run.json",
+      "source_sha256": "177eff28ea87ee862d23757b2790f5ba5a32d09c48476f745248541221b92da2",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/04-T02-B/stage-1-files/test_solution.py",
+      "source_sha256": "472016cadeb6c0ce99e87ae5cb61a5673d5e30e7b4b894a164d0c56ed709ed0b",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "first generated development tests",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/04-T02-B/stage-1.jsonl",
+      "source_sha256": "29bf58a248f6fd38418ad07565493afd7781a72a3fbd114482add5fed6476b5f",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/04-T02-B/stage-2-files/solution.py",
+      "source_sha256": "59aae785d4aa61f4ff114d60a7d10cf8a5576858dd35f6129956d40201c2a6fc",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "first generated implementation",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/04-T02-B/stage-2.jsonl",
+      "source_sha256": "334ae9ec96b3164d9542b695955d62ba7f2d1500f7dc76f3fb739a7fbaa177ce",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/05-T02-I-A/grading.json",
+      "source_sha256": "47a33682664336edf6271dbfc4e70aed15437d23d3030137b2c1b94db1ffcdce",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/05-T02-I-A/run.json",
+      "source_sha256": "8f16ea6227c64f90df5f7b4a3153b36835659cf297a5cbe1dacd428137ff92d5",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/05-T02-I-A/stage-1-files/test_solution.py",
+      "source_sha256": "9d43553361fb24ec0eb1c99db6796656fca43521b0e3b223205cc8d424aa34ff",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/05-T02-I-A/stage-1.jsonl",
+      "source_sha256": "5ce78df6a5ca80316c7fdb81b8637d782b04ac4c2e5d9d5b26d34012164e8c2f",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/06-T02-I-B/grading.json",
+      "source_sha256": "223783f46dae76da9ccfc67a950c3f2f675d33886cc4dc027c8189575aafda1c",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/06-T02-I-B/run.json",
+      "source_sha256": "7429ddee0b3d9f02ca7f60389a5cb7c534633b2c1d0315f9d06d5f28b321f189",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/06-T02-I-B/stage-1-files/test_solution.py",
+      "source_sha256": "dc0cd7405b75f90da31e9d4e81b5cda23670a61b60fe6314545f60fddf7a656f",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/06-T02-I-B/stage-1.jsonl",
+      "source_sha256": "f46a0e7c56538b674471e70553362b2e93d595804fc4e833004706ca51b63154",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/07-T02-C/grading.json",
+      "source_sha256": "8150dbb91ecc771f51d5334070603c39e8598773242dbed77702340d08e3ca11",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/07-T02-C/run.json",
+      "source_sha256": "6b72a4beb22d2c29b0a2782718b40c679dc4b6fb7c45bc711b900fc2b1a4d2db",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/07-T02-C/stage-1-files/test_solution.py",
+      "source_sha256": "8035a072a2728fdc8c77e6515729da8ea338ed93d09c8407992f5a7bf18748d2",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "first generated development tests",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/07-T02-C/stage-1.jsonl",
+      "source_sha256": "2fa382cd701a2f4338ccf467f9e3ebc563cf769f2d4bf85af3c7f1affd20678a",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/07-T02-C/stage-2-files/solution.py",
+      "source_sha256": "1edab35925eb185c84c5cd818edce55ab35f99ca8b8d767324efc1494fcc6f48",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "first generated implementation",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/07-T02-C/stage-2.jsonl",
+      "source_sha256": "0f9432be7e4e9f2e0d31798e7b3f075fcd20151901648d3000dfa17c07c8d7f0",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/08-T01-C/grading.json",
+      "source_sha256": "611f557e03e0a5dfd16bf776a387691d799cae198e8a2618615ee53fd525f010",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/08-T01-C/run.json",
+      "source_sha256": "842334b41b05d3a48bcd287338c6438c7ea86477600e2bc5536efa3cddbd153a",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/08-T01-C/stage-1-files/test_solution.py",
+      "source_sha256": "9c477065964f01f0cb47ac8443b38580625aae56353df5c21d8c0808b306c165",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "first generated development tests",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/08-T01-C/stage-1.jsonl",
+      "source_sha256": "4cee1529fa8e4b7f471e67e98f14ed80a69d827a1be2b367aa36d7fc71349915",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/08-T01-C/stage-2-files/solution.py",
+      "source_sha256": "12e9c4cfb4f30045abebf7a523867f9327e1e03c7832f654cafb52a5023def44",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "first generated implementation",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/08-T01-C/stage-2.jsonl",
+      "source_sha256": "33e2e31940a510883c0fdca5a19571452b4d06b8575b54fe29a153d416b595ba",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/09-T01-I-A/grading.json",
+      "source_sha256": "a523a2a6dea473c8318c221d29261f080250881688e0397133f380cb542c8439",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/09-T01-I-A/run.json",
+      "source_sha256": "e0285580fa27d80693d14bf32b75cbbc7e7431b25b034ebd67c7540c6fc84ac2",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/09-T01-I-A/stage-1-files/test_solution.py",
+      "source_sha256": "ce534a767dae5b54456cfa8a9eaeb0ca03ee6ff1866ee772198fb3f4fc8bb5bf",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "logical_frozen_reference": "runs/pilot-5bbfcc1669cf267b/09-T01-I-A/stage-1-files/test_solution.py",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/09-T01-I-A/stage-1.jsonl",
+      "source_sha256": "c31dcb9951244a56bd5807a0b440c87778aabb0aab3df63670cc717e6e940c1d",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/10-T01-I-B/grading.json",
+      "source_sha256": "29bcd204eba36d8c8e0af0363222067532b77bbae3015f6070307ed9d13242cd",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/10-T01-I-B/run.json",
+      "source_sha256": "769dae840a3287224d2aeb975f648da1c0814afed2afe0a644cb297e02dcc11e",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/10-T01-I-B/stage-1-files/test_solution.py",
+      "source_sha256": "7d778bbad2efd621fad777905dad73f6594705b46d3188c8f43bf48c0df54f28",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/10-T01-I-B/stage-1.jsonl",
+      "source_sha256": "f79922f7f7d88fcf2d4dadd4b89914f06bee4ce396045a9f96bac82fffc142f5",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "thread.started and turn.completed",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:runs/pilot-5bbfcc1669cf267b/batch.json",
+      "source_sha256": "8bea282fa8af7db69284ed6176b5f68388f96581e36de90e3659c677c62fdbcb",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:skills/agent-code-reliability/SKILL.md",
+      "source_sha256": "d888261dfe2c893e093c680925121f4347d9f8f39c7b759849565b58cf94da58",
+      "hash_basis": "frozen_backup_manifest_and_historical_manifest",
+      "logical_frozen_reference": "skills/agent-code-reliability/SKILL.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:skills/agent-code-reliability/references/acceptance.md",
+      "source_sha256": "3c9dc02aed49aca943977804054301a7b2591d139bfb25ecbf061e7347bf0ff0",
+      "hash_basis": "frozen_backup_manifest_and_historical_manifest",
+      "logical_frozen_reference": "skills/agent-code-reliability/references/acceptance.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:skills/agent-code-reliability/references/evidence-report.md",
+      "source_sha256": "3e768c6030e4b7bd5cbebd84457771996229776f51311b3c4d4e8b2082fd417f",
+      "hash_basis": "frozen_backup_manifest_and_historical_manifest",
+      "logical_frozen_reference": "skills/agent-code-reliability/references/evidence-report.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:skills/agent-code-reliability/references/oracle-audit.md",
+      "source_sha256": "5035c958cdf2b198b2b3341596cb946a7da7a6ce644907912b86c38825efa24a",
+      "hash_basis": "frozen_backup_manifest_and_historical_manifest",
+      "logical_frozen_reference": "skills/agent-code-reliability/references/oracle-audit.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:skills/agent-code-reliability/references/research-basis.md",
+      "source_sha256": "db43bd13dec2a5e21ac52e945384497b70fafd855c4cd87b875f8050e2381e0e",
+      "hash_basis": "frozen_backup_manifest_and_historical_manifest",
+      "logical_frozen_reference": "skills/agent-code-reliability/references/research-basis.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:skills/agent-code-reliability/references/risk-levels.md",
+      "source_sha256": "a294a0b146684d0e5caf2b38c2a4e44e1db2d9ace49e1005e0cf1fa6ec67c385",
+      "hash_basis": "frozen_backup_manifest_and_historical_manifest",
+      "logical_frozen_reference": "skills/agent-code-reliability/references/risk-levels.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:skills/agent-code-reliability/references/toolchain.md",
+      "source_sha256": "359f6ea30d6581401dc52e180ac53cda7ab5de3c7b83020585483ea326bcd0f6",
+      "hash_basis": "frozen_backup_manifest_and_historical_manifest",
+      "logical_frozen_reference": "skills/agent-code-reliability/references/toolchain.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:tasks/T01/SPEC.md",
+      "source_sha256": "7496c5e40089c698c1196e5b9f2865a3fc58b1154467c62dfe11c6fecb32dba4",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:tasks/T02/SPEC.md",
+      "source_sha256": "2b240de231c135451d2a11e40ee73582305528be5791311fcf8ae3d343f658f9",
+      "hash_basis": "historical manifest and persistent backup",
+      "evidence_locator": "entire file",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:research-closure/00-index/Phase-Index.json",
+      "source_sha256": "be937da51298a7cc1edd931d9223c07a5178b0c5bb176984d4f706f73d37b0db",
+      "hash_basis": "frozen_closure_manifest",
+      "logical_frozen_reference": "research-closure/00-index/Phase-Index.json",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:research-closure/00-index/Research-Status.md",
+      "source_sha256": "f1f0defdf9a7537bd8791ce2466c5ba01746f34db13a4ef353540a03621ef70b",
+      "hash_basis": "frozen_closure_manifest",
+      "logical_frozen_reference": "research-closure/00-index/Research-Status.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:research-closure/01-integrity/Exceptions.json",
+      "source_sha256": "7a1ea26eee0bff12769e6ed908be49165f645990f7bcc3bd547097da2838dafc",
+      "hash_basis": "research-closure/artifact-manifest-roac-closure-1.sha256",
+      "evidence_locator": "STANDALONE_V01_V08_TAXONOMY",
+      "logical_frozen_reference": "research-closure/01-integrity/Exceptions.json",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:research-closure/01-integrity/Integrity-Audit.md",
+      "source_sha256": "9afa9ecbf5b15b7d800012d8ba997b656df28ab5606e267cb5b927c15df5d9e2",
+      "hash_basis": "frozen_closure_manifest",
+      "logical_frozen_reference": "research-closure/01-integrity/Integrity-Audit.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:research-closure/02-evidence-catalog/Archive-Index.json",
+      "source_sha256": "95ab1f3dbb2041145d7d75ab01574ba9a19550da58443c2f93dc86d4460a085d",
+      "hash_basis": "frozen_closure_manifest",
+      "logical_frozen_reference": "research-closure/02-evidence-catalog/Archive-Index.json",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:research-closure/02-evidence-catalog/Evidence-Catalog.jsonl",
+      "source_sha256": "648ee1f88e2982107d92f69c95e8888f855cdd34a25bac4a8cf67313de3ffa18",
+      "hash_basis": "frozen_closure_manifest",
+      "logical_frozen_reference": "research-closure/02-evidence-catalog/Evidence-Catalog.jsonl",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:research-closure/03-research-ledger/Open-Questions.md",
+      "source_sha256": "bacbe4436b28c565cd04598c6c2212704d0cfe02a17c5b2d7eb87b55b74feabd",
+      "hash_basis": "frozen_closure_manifest",
+      "logical_frozen_reference": "research-closure/03-research-ledger/Open-Questions.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:research-closure/03-research-ledger/Research-Findings-Ledger.md",
+      "source_sha256": "9637b776ac6b3caf3d847ae3cf67f23241e17c2b8334fafaa5fbe61317171d11",
+      "hash_basis": "frozen_closure_manifest",
+      "logical_frozen_reference": "research-closure/03-research-ledger/Research-Findings-Ledger.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:research-closure/03-research-ledger/Resource-Ledger.json",
+      "source_sha256": "87ef1692f3c33c1d5fff2c46e78af10c0fb8175facc3107f301bc9f83355d473",
+      "hash_basis": "research-closure/artifact-manifest-roac-closure-1.sha256",
+      "evidence_locator": "full file",
+      "logical_frozen_reference": "research-closure/03-research-ledger/Resource-Ledger.json",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:research-closure/05-handoff/ACRS-v0.2-Handoff.md",
+      "source_sha256": "436a2005d3b1bea49cef6fa42762d1f28ebadbdeb730f1b9cfcda1c93672752b",
+      "hash_basis": "frozen_closure_manifest",
+      "logical_frozen_reference": "research-closure/05-handoff/ACRS-v0.2-Handoff.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "source-repo:research-closure/05-handoff/Research-Report-Handoff.md",
+      "source_sha256": "ad88ef1719180efdcee4bf1f151a4fcaff31286ae1e565e3c5fb3393b2961f10",
+      "hash_basis": "frozen_closure_manifest",
+      "logical_frozen_reference": "research-closure/05-handoff/Research-Report-Handoff.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "git:873c8350d9b3199fb8ec3413fc69a8552ab1cf76:reports/Phase-1.3-A3.1-R1-Final-Integration-Report.md",
+      "source_sha256": "51cd2d9d3065fb325342a10cddfb8fb37af3a0adb63e04bcebb173cb6d7483b2",
+      "hash_basis": "frozen_git_object_and_historical_manifest",
+      "logical_frozen_reference": "reports/Phase-1.3-A3.1-R1-Final-Integration-Report.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "git:873c8350d9b3199fb8ec3413fc69a8552ab1cf76:reports/Phase-1.3-A3.2-R1-Final-Recovery-Report.md",
+      "source_sha256": "243e2ebe6229ef97c86eb3ca96d64591e69e6b9a597fd4bdce8e88fe7c678ac9",
+      "hash_basis": "frozen_git_object_and_historical_manifest",
+      "logical_frozen_reference": "reports/Phase-1.3-A3.2-R1-Final-Recovery-Report.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "git:873c8350d9b3199fb8ec3413fc69a8552ab1cf76:reports/Phase-1.3-A3.2-R1-Native-Host-Probe.json",
+      "source_sha256": "0194c2dae1aa66b61f308e8a0c68198375d89a2cc6040feeb55b98899a3fed7f",
+      "hash_basis": "frozen_git_object_and_historical_manifest",
+      "logical_frozen_reference": "reports/Phase-1.3-A3.2-R1-Native-Host-Probe.json",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "git:873c8350d9b3199fb8ec3413fc69a8552ab1cf76:reports/TIB-Live-Canary-R1-Amendment.md",
+      "source_sha256": "f76db6106fb8b1779aad272d1ddae26c14cf00fc8fa09266491a2b200953982e",
+      "hash_basis": "frozen_git_object_and_historical_manifest",
+      "logical_frozen_reference": "reports/TIB-Live-Canary-R1-Amendment.md",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "git:873c8350d9b3199fb8ec3413fc69a8552ab1cf76:reports/TIB-Live-Canary-R1-Final-Empty-Markers-Reproducer.json",
+      "source_sha256": "e7505775206e179e8477286cdccd5e30fde1114346327a7b45e72758b6f29b02",
+      "hash_basis": "frozen_git_object_and_historical_manifest",
+      "logical_frozen_reference": "reports/TIB-Live-Canary-R1-Final-Empty-Markers-Reproducer.json",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "git:873c8350d9b3199fb8ec3413fc69a8552ab1cf76:reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/joint.json",
+      "source_sha256": "bb4e3c4c6cf33ef836835cfca011bc6acebe4bf01d9d36f424f79b79db157491",
+      "hash_basis": "frozen_git_object_and_historical_manifest",
+      "logical_frozen_reference": "reports/TIB-Live-Canary-R1-Final-Execution-Evidence/CANARY-B-1/joint.json",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "git:873c8350d9b3199fb8ec3413fc69a8552ab1cf76:reports/TIB-Live-Canary-R1-Final-HTTP-CONNECT.json",
+      "source_sha256": "4583c179cae8efdaa750a3163ae8dfaf417175ad6c141ebd66645777b5c01c5c",
+      "hash_basis": "frozen_git_object_and_historical_manifest",
+      "logical_frozen_reference": "reports/TIB-Live-Canary-R1-Final-HTTP-CONNECT.json",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "git:873c8350d9b3199fb8ec3413fc69a8552ab1cf76:reports/TIB-Live-Canary-R1-Final-Results.json",
+      "source_sha256": "6be7b75782754364acfee0f9d27ad25a57f4e2390d20862e1516f4c14b9704f5",
+      "hash_basis": "frozen_git_object_and_historical_manifest",
+      "logical_frozen_reference": "reports/TIB-Live-Canary-R1-Final-Results.json",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "git:873c8350d9b3199fb8ec3413fc69a8552ab1cf76:reports/TIB-Live-Canary-Results.json",
+      "source_sha256": "03803a92fa595ad800e8f1cc731e896cae706b48968dccd973bdd613ccddebf6",
+      "hash_basis": "frozen_git_object_and_historical_manifest",
+      "logical_frozen_reference": "reports/TIB-Live-Canary-Results.json",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    },
+    {
+      "source_path": "git:873c8350d9b3199fb8ec3413fc69a8552ab1cf76:tib/phase-1.3-a/live-canary-r1/evidence.py",
+      "source_sha256": "4a35e90a9fee19fea8b121485f3031b6785a2156ee462c36fd7900741f37cb53",
+      "hash_basis": "frozen_git_object_and_historical_manifest",
+      "logical_frozen_reference": "tib/phase-1.3-a/live-canary-r1/evidence.py",
+      "evidence_locator": "Claim Evidence Matrix",
+      "verified_sha256": true
+    }
+  ],
+  "source_counts": {
+    "unique_path_hash_locators": 177,
+    "distinct_content_sha256s": 170
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "scope": "Public view of the historical phase index",
+  "generated_at_utc": "2026-12-08T22:03:00.441078+00:00",
+  "phase_count": 25,
+  "phases": [
+    {
+      "research_phase": "ASVB-1.2-design",
+      "title": "初始研究与预 Pilot 装置",
+      "recorded_statuses": [
+        "BLOCKED",
+        "NOT_VERIFIED"
+      ]
+    },
+    {
+      "research_phase": "ASVB-1.2-R1",
+      "title": "原生隔离修复与网络探针",
+      "recorded_statuses": [
+        "DIRECT_BLOCKED",
+        "EXPLICIT_PROXY_TLS_PASS",
+        "NATIVE_HOST_PROBE_PASS"
+      ]
+    },
+    {
+      "research_phase": "ASVB-1.2-R2",
+      "title": "R2 真实 Smoke",
+      "recorded_statuses": [
+        "SMOKE_PASS"
+      ]
+    },
+    {
+      "research_phase": "ASVB-1.2-R3.1",
+      "title": "最终 Runner 接入与合成调度",
+      "recorded_statuses": [
+        "BLOCKED_PENDING_LIVE_VALIDATION"
+      ]
+    },
+    {
+      "research_phase": "ASVB-1.2-R3.2",
+      "title": "冻结 Runner 的真实技术 Canary",
+      "recorded_statuses": [
+        "FINAL_RUNNER_SMOKE_PASS"
+      ]
+    },
+    {
+      "research_phase": "ASVB-Pilot",
+      "title": "正式 Pilot",
+      "recorded_statuses": [
+        "PILOT_COMPLETED"
+      ]
+    },
+    {
+      "research_phase": "ASVB-P1",
+      "title": "Pilot Oracle 修正与事后敏感性分析",
+      "recorded_statuses": [
+        "POST_HOC_REPLAY_COMPLETED"
+      ]
+    },
+    {
+      "research_phase": "ASVB-P2",
+      "title": "二次 Oracle 审计与案情归因校准",
+      "recorded_statuses": [
+        "P2_OFFLINE_AUDIT"
+      ]
+    },
+    {
+      "research_phase": "ASVB-v0.2",
+      "title": "最小离线测量与内部校准",
+      "recorded_statuses": [
+        "MEASUREMENT_VALIDATED_OFFLINE"
+      ]
+    },
+    {
+      "research_phase": "ASVB-v0.2-external",
+      "title": "外部首轮校准",
+      "recorded_statuses": [
+        "EXTERNAL_CALIBRATION_COLLECTED"
+      ]
+    },
+    {
+      "research_phase": "ASVB-v0.2.1",
+      "title": "可信评分入口与测量收尾",
+      "recorded_statuses": [
+        "MEASUREMENT_CLOSED",
+        "EXTERNAL_CALIBRATION_PASS_WITH_LIMITATIONS"
+      ]
+    },
+    {
+      "research_phase": "TIB-A1",
+      "title": "TIB B/D 研究协议及假设",
+      "recorded_statuses": [
+        "TIB_PROTOCOL_READY_FOR_REVIEW"
+      ]
+    },
+    {
+      "research_phase": "TIB-A2",
+      "title": "任务资产和确定性校准",
+      "recorded_statuses": [
+        "TIB_TASK_ASSETS_VALIDATED_OFFLINE"
+      ]
+    },
+    {
+      "research_phase": "TIB-A3.1",
+      "title": "初次基线完整性阻断",
+      "recorded_statuses": [
+        "BLOCKED"
+      ]
+    },
+    {
+      "research_phase": "TIB-A3.1-R1",
+      "title": "离线接入候选与修补及正常宿主复核",
+      "recorded_statuses": [
+        "BLOCKED",
+        "TIB_OFFLINE_INTEGRATION_VALIDATED"
+      ]
+    },
+    {
+      "research_phase": "TIB-A3.2",
+      "title": "原生单文件权限失败",
+      "recorded_statuses": [
+        "BLOCKED"
+      ]
+    },
+    {
+      "research_phase": "TIB-A3.2-R1",
+      "title": "目录级权限契约及宿主原生探针",
+      "recorded_statuses": [
+        "BLOCKED",
+        "TIB_LIVE_CANARY_READY_FOR_APPROVAL"
+      ]
+    },
+    {
+      "research_phase": "TIB-Live-Release",
+      "title": "正式 Canary 发布准备",
+      "recorded_statuses": [
+        "TIB_LIVE_RELEASE_READY_FOR_AUTHORIZATION"
+      ]
+    },
+    {
+      "research_phase": "TIB-Canary-1",
+      "title": "首次真实 Live Canary",
+      "recorded_statuses": [
+        "STOPPED",
+        "NOT_VERIFIED"
+      ]
+    },
+    {
+      "research_phase": "TIB-Live-Canary-R1-Preparation",
+      "title": "正常工具与控制方联合证据拆分",
+      "recorded_statuses": [
+        "TIB_CANARY_R1_READY_FOR_APPROVAL"
+      ]
+    },
+    {
+      "research_phase": "TIB-Live-Canary-R1-Final",
+      "title": "新授权调用链、代理及标记检查",
+      "recorded_statuses": [
+        "TIB_CANARY_R1_READY_FOR_AUTHORIZATION"
+      ]
+    },
+    {
+      "research_phase": "TIB-Live-Canary-R1-Final-Execution",
+      "title": "第二次真实 Canary 与暂停决定",
+      "recorded_statuses": [
+        "STOPPED",
+        "NOT_VERIFIED",
+        "TIB_ONLINE_RESEARCH_PAUSED",
+        "A4_NOT_EXECUTED"
+      ]
+    },
+    {
+      "research_phase": "ACRS-v0.1.0",
+      "title": "Agent Code Reliability Skill v0.1.0",
+      "recorded_statuses": [
+        "INSTALLED_STATIC_VERIFIED",
+        "ACTUAL_MODEL_BEHAVIOR_NOT_EXECUTED"
+      ]
+    },
+    {
+      "research_phase": "ACRS-EXPERIMENTAL",
+      "title": "待审修订研究交接",
+      "recorded_statuses": [
+        "DRAFT_NOT_AUTHORIZED",
+        "NOT_EXECUTED"
+      ]
+    },
+    {
+      "research_phase": "TIB-A4",
+      "title": "正式 B/D 因果研究",
+      "recorded_statuses": [
+        "NOT_EXECUTED",
+        "NOT_AUTHORIZED"
+      ]
+    }
+  ]
+}
